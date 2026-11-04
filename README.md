@@ -1,6 +1,6 @@
 # @tapline/cli
 
-`tapline` puts Tapline's YouTube, Airbnb, GMGN, GeckoTerminal, GoPlus Security, Pons Family, Twitter (X), Pinterest, Pinterest v2, Instagram, Pumpfun, TikTok, Birdeye, LinkedIn, imovelweb, Zillow, Expedia, Brave Search, Indeed, Facebook Ad Library, Facebook Marketplace, Facebook, and Google Maps APIs on your command line.
+`tapline` puts Tapline's YouTube, Airbnb, GMGN, GeckoTerminal, GoPlus Security, Pons Family, Twitter (X), Pinterest, Pinterest v2, Instagram, Pumpfun, TikTok, Birdeye, LinkedIn, imovelweb, Zillow, Expedia, Brave Search, Bing, Indeed, Facebook Ad Library, Facebook Marketplace, Facebook, and Google Maps APIs on your command line.
 Every endpoint the [TypeScript client](https://www.npmjs.com/package/@tapline/client) exposes is a
 command, generated from the same API spec, so the two never drift apart.
 
@@ -66,6 +66,8 @@ tapline expedia search-activities 2621 --start-date 2026-12-14 --end-date 2026-1
 tapline expedia search-flights JFK CDG 2026-12-14 --return-date 2026-12-21 --max-stops 0
 tapline brave-search search "rust async runtime" --freshness past_month
 tapline brave-search search-places ramen 35.6762 139.6503
+tapline bing search "best espresso machine" --market en-gb
+tapline bing flight-search JFK LHR <departure-date> --return-date <return-date>
 tapline indeed search-jobs "registered nurse" --location "Houston, TX" --posted-within-days 7
 tapline indeed company d5cd619626c9f6f7
 tapline facebook-ad-library search-ads "running shoes" --country GB --status active
