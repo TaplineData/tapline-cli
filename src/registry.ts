@@ -25,6 +25,7 @@ import { COMMAND_LIST as facebookAdLibraryCommands } from './services/facebook_a
 import { COMMAND_LIST as facebookMarketplaceCommands } from './services/facebook_marketplace/commands.js';
 import { COMMAND_LIST as googleMapsCommands } from './services/google_maps/commands.js';
 import { COMMAND_LIST as accountCommands } from './services/account/commands.js';
+import { COMMAND_LIST as duckduckgoCommands } from './services/duckduckgo/commands.js';
 
 export const SERVICES: Service[] = [
   { name: 'airbnb', commands: airbnbCommands },
@@ -51,4 +52,5 @@ export const SERVICES: Service[] = [
   { name: 'facebook-marketplace', commands: facebookMarketplaceCommands },
   { name: 'google-maps', commands: googleMapsCommands },
   { name: 'account', commands: accountCommands },
+  { name: 'duckduckgo', commands: duckduckgoCommands },
 ];
