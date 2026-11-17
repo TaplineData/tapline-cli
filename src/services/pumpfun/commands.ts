@@ -115,6 +115,20 @@ const RUNNERS: Record<string, Command['run']> = {
     client.pumpfun.calloutStats({
       address: params.address as string,
     }),
+  "callout-tailers": (client, { params }) =>
+    client.pumpfun.calloutTailers({
+      callout_id: params.callout_id as string,
+      limit: params.limit as number | undefined,
+      offset: params.offset as number | undefined,
+    }),
+  "card-listings": (client, { params }) =>
+    client.pumpfun.cardListings({
+      collection: params.collection as (string | null) | undefined,
+      category: params.category as (pumpfun.CardCategory | null) | undefined,
+      sort: params.sort as pumpfun.CardListingSort | undefined,
+      limit: params.limit as number | undefined,
+      cursor: params.cursor as (string | null) | undefined,
+    }),
   "chain-candles": (client, { params }) =>
     client.pumpfun.chainCandles({
       chain: params.chain as pumpfun.MarketChain,
@@ -196,12 +210,19 @@ const RUNNERS: Record<string, Command['run']> = {
     client.pumpfun.coinMayhemState({
       mint: params.mint as string,
     }),
-  "coin-narratives": (client, { params }) =>
-    client.pumpfun.coinNarratives({
+  "coin-pools": (client, { params }) =>
+    client.pumpfun.coinPools({
+      mint: params.mint as string,
+    }),
+  "coin-recommendations": (client, { params }) =>
+    client.pumpfun.coinRecommendations({
+      surface: params.surface as pumpfun.RecommendationSurface,
       limit: params.limit as number | undefined,
-      cursor: params.cursor as (string | null) | undefined,
-      source: params.source as (pumpfun.NarrativeSource | null) | undefined,
-      locale: params.locale as (string | null) | undefined,
+    }),
+  "coin-summary": (client, { params }) =>
+    client.pumpfun.coinSummary({
+      mint: params.mint as string,
+      chain: params.chain as (pumpfun.TokenChain | null) | undefined,
     }),
   "coin-top-callouts": (client, { params }) =>
     client.pumpfun.coinTopCallouts({
@@ -224,10 +245,6 @@ const RUNNERS: Record<string, Command['run']> = {
       mints: body.mints as string[],
       include_nsfw: body.include_nsfw as boolean | undefined,
     }),
-  "coins-raw-batch": (client, { body }) =>
-    client.pumpfun.coinsRawBatch({
-      mints: body.mints as string[],
-    }),
   competition: (client, { params }) =>
     client.pumpfun.competition({
       competition: params.competition as string,
@@ -244,6 +261,13 @@ const RUNNERS: Record<string, Command['run']> = {
       competition_id: params.competition_id as string,
       entry_id: params.entry_id as string,
       limit: params.limit as number | undefined,
+    }),
+  "competition-entry-positions": (client, { params }) =>
+    client.pumpfun.competitionEntryPositions({
+      competition_id: params.competition_id as string,
+      entry_id: params.entry_id as string,
+      page: params.page as number | undefined,
+      page_size: params.page_size as number | undefined,
     }),
   "competition-highlights": (client, { params }) =>
     client.pumpfun.competitionHighlights({
@@ -263,6 +287,27 @@ const RUNNERS: Record<string, Command['run']> = {
   "creator-fees-total": (client, { params }) =>
     client.pumpfun.creatorFeesTotal({
       address: params.address as string,
+    }),
+  "creator-unswept-fees": (client, { params }) =>
+    client.pumpfun.creatorUnsweptFees({
+      address: params.address as string,
+    }),
+  "custom-pair-coins": (client, { params }) =>
+    client.pumpfun.customPairCoins({
+      limit: params.limit as number | undefined,
+      offset: params.offset as number | undefined,
+      include_nsfw: params.include_nsfw as boolean | undefined,
+    }),
+  "explore-calls": (client, { params }) =>
+    client.pumpfun.exploreCalls({
+      window: params.window as pumpfun.CallsWindow,
+      limit: params.limit as number | undefined,
+      offset: params.offset as number | undefined,
+      include_nsfw: params.include_nsfw as boolean | undefined,
+    }),
+  "explore-calls-stats": (client, { params }) =>
+    client.pumpfun.exploreCallsStats({
+      window: params.window as pumpfun.CallsWindow,
     }),
   "fee-sharing-totals": (client, { params }) =>
     client.pumpfun.feeSharingTotals({
@@ -360,6 +405,11 @@ const RUNNERS: Record<string, Command['run']> = {
       limit: params.limit as number | undefined,
       offset: params.offset as number | undefined,
     }),
+  "major-coins": (client, { params }) =>
+    client.pumpfun.majorCoins({
+      limit: params.limit as number | undefined,
+      offset: params.offset as number | undefined,
+    }),
   "market-activity": (client, { params }) =>
     client.pumpfun.marketActivity({
       mint: params.mint as string,
@@ -442,6 +492,12 @@ const RUNNERS: Record<string, Command['run']> = {
     client.pumpfun.onboardingSuggestions({
       limit: params.limit as number | undefined,
     }),
+  "pack-machines": (client) =>
+    client.pumpfun.packMachines(),
+  packs: (client, { params }) =>
+    client.pumpfun.packs({
+      category: params.category as (pumpfun.CardCategory | null) | undefined,
+    }),
   "payouts-leaderboard": (client, { params }) =>
     client.pumpfun.payoutsLeaderboard({
       page: params.page as number | undefined,
@@ -452,6 +508,12 @@ const RUNNERS: Record<string, Command['run']> = {
     client.pumpfun.perpOrders({
       address: params.address as string,
       dex: params.dex as (string[] | null) | undefined,
+    }),
+  "perp-price-levels": (client, { params }) =>
+    client.pumpfun.perpPriceLevels({
+      coin: params.coin as string,
+      bucket_bps: params.bucket_bps as pumpfun.PriceLevelBucket | undefined,
+      kinds: params.kinds as (pumpfun.PriceLevelKind[] | null) | undefined,
     }),
   "perp-trades": (client, { params }) =>
     client.pumpfun.perpTrades({
@@ -465,6 +527,14 @@ const RUNNERS: Record<string, Command['run']> = {
       sort: params.sort as pumpfun.PerpSort | undefined,
       limit: params.limit as number | undefined,
       offset: params.offset as number | undefined,
+    }),
+  "perps-news": (client, { params }) =>
+    client.pumpfun.perpsNews({
+      coins: params.coins as string[],
+      since: params.since as (string | null) | undefined,
+      limit: params.limit as number | undefined,
+      min_impact: params.min_impact as number | undefined,
+      events_days: params.events_days as number | undefined,
     }),
   "playlist-map": (client, { body }) =>
     client.pumpfun.playlistMap({
@@ -498,6 +568,39 @@ const RUNNERS: Record<string, Command['run']> = {
       address: params.address as string,
       period: params.period as pumpfun.RollingWindow | undefined,
     }),
+  "prediction-event": (client, { params }) =>
+    client.pumpfun.predictionEvent({
+      condition_id: params.condition_id as string,
+    }),
+  "prediction-topics": (client) =>
+    client.pumpfun.predictionTopics(),
+  predictions: (client, { params }) =>
+    client.pumpfun.predictions({
+      sort: params.sort as pumpfun.PredictionSort | undefined,
+      category: params.category as (string | null) | undefined,
+      event: params.event as (string | null) | undefined,
+      group: params.group as (pumpfun.PredictionGroup | null) | undefined,
+      combo: params.combo as (boolean | null) | undefined,
+      condition_ids: params.condition_ids as (string[] | null) | undefined,
+      search: params.search as (string | null) | undefined,
+      limit: params.limit as number | undefined,
+      offset: params.offset as number | undefined,
+    }),
+  "profile-pin": (client, { params }) =>
+    client.pumpfun.profilePin({
+      address: params.address as string,
+      updates_limit: params.updates_limit as number | undefined,
+    }),
+  "pump-token-revenue": (client) =>
+    client.pumpfun.pumpTokenRevenue(),
+  "quote-assets": (client) =>
+    client.pumpfun.quoteAssets(),
+  "referral-fees": (client, { params }) =>
+    client.pumpfun.referralFees({
+      address: params.address as string,
+      period: params.period as (pumpfun.FeePeriod | null) | undefined,
+      cursor: params.cursor as (string | null) | undefined,
+    }),
   "reply-likers": (client, { params }) =>
     client.pumpfun.replyLikers({
       reply_id: params.reply_id as string,
@@ -530,6 +633,28 @@ const RUNNERS: Record<string, Command['run']> = {
       complete: params.complete as (boolean | null) | undefined,
       min_age_seconds: params.min_age_seconds as (number | null) | undefined,
       max_age_seconds: params.max_age_seconds as (number | null) | undefined,
+      min_market_cap_sol: params.min_market_cap_sol as (number | null) | undefined,
+      max_market_cap_sol: params.max_market_cap_sol as (number | null) | undefined,
+      min_ath_market_cap_sol: params.min_ath_market_cap_sol as (number | null) | undefined,
+      max_ath_market_cap_sol: params.max_ath_market_cap_sol as (number | null) | undefined,
+      min_market_cap_usd: params.min_market_cap_usd as (number | null) | undefined,
+      max_market_cap_usd: params.max_market_cap_usd as (number | null) | undefined,
+      max_last_trade_age_seconds: params.max_last_trade_age_seconds as (number | null) | undefined,
+      currently_live: params.currently_live as (boolean | null) | undefined,
+      mayhem_state: params.mayhem_state as (pumpfun.MayhemState | null) | undefined,
+      program: params.program as (pumpfun.SearchProgram | null) | undefined,
+      platform: params.platform as (pumpfun.SearchPlatform | null) | undefined,
+      boost_modes: params.boost_modes as (pumpfun.BoostMode[] | null) | undefined,
+      quote_mints: params.quote_mints as (string[] | null) | undefined,
+      exclude_quote_mints: params.exclude_quote_mints as (string[] | null) | undefined,
+      active_viewer_count: params.active_viewer_count as (number | null) | undefined,
+      is_cashback_enabled: params.is_cashback_enabled as (boolean | null) | undefined,
+      is_holder_reward: params.is_holder_reward as (boolean | null) | undefined,
+      tokenized_agent: params.tokenized_agent as (boolean | null) | undefined,
+      is_charity: params.is_charity as (boolean | null) | undefined,
+      launchpad_only: params.launchpad_only as (boolean | null) | undefined,
+      max_depth: params.max_depth as (number | null) | undefined,
+      pump_swap_graduated_only: params.pump_swap_graduated_only as (boolean | null) | undefined,
     }),
   "search-followers": (client, { params }) =>
     client.pumpfun.searchFollowers({
@@ -545,6 +670,12 @@ const RUNNERS: Record<string, Command['run']> = {
       limit: params.limit as number | undefined,
       offset: params.offset as number | undefined,
     }),
+  "search-groups": (client, { params }) =>
+    client.pumpfun.searchGroups({
+      search_term: params.search_term as string,
+      limit: params.limit as number | undefined,
+      offset: params.offset as number | undefined,
+    }),
   "search-quote-facets": (client, { params }) =>
     client.pumpfun.searchQuoteFacets({
       search_term: params.search_term as (string | null) | undefined,
@@ -554,12 +685,53 @@ const RUNNERS: Record<string, Command['run']> = {
       min_age_seconds: params.min_age_seconds as (number | null) | undefined,
       max_age_seconds: params.max_age_seconds as (number | null) | undefined,
     }),
+  "search-recent-coins": (client, { params }) =>
+    client.pumpfun.searchRecentCoins({
+      search_term: params.search_term as string,
+      offset: params.offset as number | undefined,
+      limit: params.limit as number | undefined,
+      include_nsfw: params.include_nsfw as boolean | undefined,
+      include_perps: params.include_perps as boolean | undefined,
+      include_predictions: params.include_predictions as boolean | undefined,
+      creator: params.creator as (string | null) | undefined,
+      complete: params.complete as (boolean | null) | undefined,
+      min_age_seconds: params.min_age_seconds as (number | null) | undefined,
+      max_age_seconds: params.max_age_seconds as (number | null) | undefined,
+      min_market_cap_sol: params.min_market_cap_sol as (number | null) | undefined,
+      max_market_cap_sol: params.max_market_cap_sol as (number | null) | undefined,
+      min_ath_market_cap_sol: params.min_ath_market_cap_sol as (number | null) | undefined,
+      max_ath_market_cap_sol: params.max_ath_market_cap_sol as (number | null) | undefined,
+      min_market_cap_usd: params.min_market_cap_usd as (number | null) | undefined,
+      max_market_cap_usd: params.max_market_cap_usd as (number | null) | undefined,
+      max_last_trade_age_seconds: params.max_last_trade_age_seconds as (number | null) | undefined,
+      currently_live: params.currently_live as (boolean | null) | undefined,
+      mayhem_state: params.mayhem_state as (pumpfun.MayhemState | null) | undefined,
+      program: params.program as (pumpfun.SearchProgram | null) | undefined,
+      platform: params.platform as (pumpfun.SearchPlatform | null) | undefined,
+      boost_modes: params.boost_modes as (pumpfun.BoostMode[] | null) | undefined,
+      quote_mints: params.quote_mints as (string[] | null) | undefined,
+      exclude_quote_mints: params.exclude_quote_mints as (string[] | null) | undefined,
+      active_viewer_count: params.active_viewer_count as (number | null) | undefined,
+      is_cashback_enabled: params.is_cashback_enabled as (boolean | null) | undefined,
+      is_holder_reward: params.is_holder_reward as (boolean | null) | undefined,
+      tokenized_agent: params.tokenized_agent as (boolean | null) | undefined,
+      is_charity: params.is_charity as (boolean | null) | undefined,
+      launchpad_only: params.launchpad_only as (boolean | null) | undefined,
+      max_depth: params.max_depth as (number | null) | undefined,
+      pump_swap_graduated_only: params.pump_swap_graduated_only as (boolean | null) | undefined,
+    }),
   "search-users": (client, { params }) =>
     client.pumpfun.searchUsers({
       search_term: params.search_term as string,
       offset: params.offset as number | undefined,
       limit: params.limit as number | undefined,
       include_labelled_wallets: params.include_labelled_wallets as boolean | undefined,
+    }),
+  "shareholder-fee-series": (client, { params }) =>
+    client.pumpfun.shareholderFeeSeries({
+      address: params.address as string,
+      interval: params.interval as pumpfun.CreatorFeeInterval | undefined,
+      period: params.period as pumpfun.FeeSeriesPeriod | undefined,
     }),
   "shareholder-fees": (client, { params }) =>
     client.pumpfun.shareholderFees({
@@ -575,6 +747,10 @@ const RUNNERS: Record<string, Command['run']> = {
     }),
   "sol-price": (client) =>
     client.pumpfun.solPrice(),
+  stocks: (client) =>
+    client.pumpfun.stocks(),
+  "swap-fee-rates": (client) =>
+    client.pumpfun.swapFeeRates(),
   "token-holder-count": (client, { params }) =>
     client.pumpfun.tokenHolderCount({
       mint: params.mint as string,
@@ -605,17 +781,10 @@ const RUNNERS: Record<string, Command['run']> = {
   "top-trader-trades": (client, { params }) =>
     client.pumpfun.topTraderTrades({
       mint: params.mint as string,
-      chain: params.chain as (pumpfun.TokenChain | null) | undefined,
+      chain: params.chain as (pumpfun.MarketChain | null) | undefined,
       to: params.to as (number | null) | undefined,
       cursor: params.cursor as (string | null) | undefined,
       limit: params.limit as number | undefined,
-    }),
-  "trades-batch": (client, { params, body }) =>
-    client.pumpfun.tradesBatch({
-      mint: params.mint as string,
-    }, {
-      user_addresses: body.user_addresses as string[],
-      created_ts: body.created_ts as number,
     }),
   "trending-board": (client, { params }) =>
     client.pumpfun.trendingBoard({
@@ -633,6 +802,17 @@ const RUNNERS: Record<string, Command['run']> = {
   "user-achievements": (client, { params }) =>
     client.pumpfun.userAchievements({
       address: params.address as string,
+    }),
+  "user-activity": (client, { params }) =>
+    client.pumpfun.userActivity({
+      address: params.address as string,
+      types: params.types as pumpfun.ActivityType[],
+      limit: params.limit as number | undefined,
+      cursor: params.cursor as (string | null) | undefined,
+    }),
+  "user-badges": (client, { body }) =>
+    client.pumpfun.userBadges({
+      ids: body.ids as string[],
     }),
   "user-callout-replies": (client, { params }) =>
     client.pumpfun.userCalloutReplies({
@@ -735,6 +915,15 @@ const RUNNERS: Record<string, Command['run']> = {
       size: params.size as number | undefined,
       chain: params.chain as (pumpfun.BalanceChain | null) | undefined,
     }),
+  "wallet-balances-batch": (client, { body }) =>
+    client.pumpfun.walletBalancesBatch({
+      wallets: body.wallets as string[],
+      funding: body.funding as boolean | undefined,
+    }),
+  "wallet-cards": (client, { params }) =>
+    client.pumpfun.walletCards({
+      address: params.address as string,
+    }),
   "wallet-overview": (client, { body }) =>
     client.pumpfun.walletOverview({
       wallets: body.wallets as string[],
@@ -744,6 +933,14 @@ const RUNNERS: Record<string, Command['run']> = {
       address: params.address as string,
     }, {
       mints: body.mints as string[],
+    }),
+  "wallet-replay": (client, { params }) =>
+    client.pumpfun.walletReplay({
+      address: params.address as string,
+      mint: params.mint as string,
+      chain: params.chain as (pumpfun.TokenChain | null) | undefined,
+      from_ms: params.from_ms as (number | null) | undefined,
+      to_ms: params.to_ms as (number | null) | undefined,
     }),
   "wallet-screening": (client, { params }) =>
     client.pumpfun.walletScreening({
