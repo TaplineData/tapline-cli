@@ -327,6 +327,7 @@ export const COMMANDS: CommandSpec[] = [
       { name: "min_usd", flag: "min-usd", in: "query", kind: "number", list: false, required: false, positional: false, description: "Drop trades smaller than this in USD." },
       { name: "pool", flag: "pool", in: "query", kind: "string", list: false, required: false, positional: false, description: "Keep trades in this pool only." },
       { name: "venue", flag: "venue", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["all", "pump"], default: "all", description: "`pump` keeps trades made through a pump.fun surface." },
+      { name: "wallets", flag: "wallets", in: "query", kind: "string", list: true, required: false, positional: false, description: "Keep trades by these wallets only (Solana or EVM), at most 30." },
     ],
   },
   {
@@ -482,7 +483,7 @@ export const COMMANDS: CommandSpec[] = [
   {
     name: "coins-batch",
     method: "coins_batch",
-    summary: "Resolve many mints to full coin records in one call. Unresolved addresses are omitted. Returns the same records as `/coins/raw-batch`.",
+    summary: "Resolve many mints to full coin records in one call, Solana mints and EVM tokens alike. Unresolved addresses are omitted.",
     credits: 1,
     perResults: 20,
     route: "POST /v1/pumpfun/coins/batch",
@@ -490,18 +491,7 @@ export const COMMANDS: CommandSpec[] = [
     params: [
       { name: "mints", flag: "mints", in: "body", kind: "string", list: true, required: true, positional: true, description: "Coin addresses (Solana mints or EVM tokens), at most 500." },
       { name: "include_nsfw", flag: "include-nsfw", in: "body", kind: "boolean", list: false, required: false, positional: false, default: "false", description: "Has no effect: pump.fun returns flagged coins on this read either way." },
-    ],
-  },
-  {
-    name: "coins-raw-batch",
-    method: "coins_raw_batch",
-    summary: "Resolve many mints to their raw indexer records. Returns the same records as `/coins/batch`; this route needs at least one mint.",
-    credits: 1,
-    perResults: 20,
-    route: "POST /v1/pumpfun/coins/raw-batch",
-    hasBody: true,
-    params: [
-      { name: "mints", flag: "mints", in: "body", kind: "string", list: true, required: true, positional: true, description: "Coin addresses (Solana mints or EVM tokens), 1 to 500." },
+      { name: "chain", flag: "chain", in: "body", kind: "string", list: false, required: false, positional: false, choices: ["solana", "base", "bsc", "ethereum", "monad", "robinhood", "hyperevm", "ink", "arc", "megaeth", "xlayer", "polygon", "arbitrum", "avalanche", "optimism", "sei", "tron", "elysium", "unichain"], description: "Look every mint up on this chain and leave out those not on it. Omit to let pump.fun pick each mint's chain." },
     ],
   },
   {
@@ -1315,19 +1305,6 @@ export const COMMANDS: CommandSpec[] = [
     ],
   },
   {
-    name: "token-metadata-batch",
-    method: "token_metadata_batch",
-    summary: "Look up metadata for up to 50 tokens across chains in one call.",
-    credits: 1,
-    perResults: 20,
-    route: "POST /v1/pumpfun/tokens/batch",
-    hasBody: true,
-    params: [
-      { name: "addresses", flag: "addresses", in: "body", kind: "string", list: true, required: true, positional: true, description: "Token addresses (Solana mints or EVM tokens) on any mix of chains, 1 to 50. EVM addresses come back lowercased; addresses pump.fun cannot resolve are left out." },
-      { name: "chain", flag: "chain", in: "body", kind: "string", list: false, required: false, positional: false, choices: ["solana", "base", "bsc", "ethereum", "monad", "robinhood", "hyperevm", "ink", "arc", "megaeth", "xlayer", "polygon", "arbitrum", "avalanche", "optimism", "sei", "tron", "elysium", "unichain"], description: "Look every address up on this chain and leave out those not on it. Omit to let pump.fun pick each address's chain." },
-    ],
-  },
-  {
     name: "top-clips",
     method: "top_clips",
     summary: "Most watched clips in a window.",
@@ -1388,20 +1365,6 @@ export const COMMANDS: CommandSpec[] = [
       { name: "to", flag: "to", in: "query", kind: "integer", list: false, required: false, positional: false, description: "Unix time in ms of the newest trade. pump.fun honours it only while it pages the answer." },
       { name: "cursor", flag: "cursor", in: "query", kind: "string", list: false, required: false, positional: false, description: "`page.nextCursor` from the previous page; omit for the first page." },
       { name: "limit", flag: "limit", in: "query", kind: "integer", list: false, required: false, positional: false, default: "500", description: "Maximum trades to return." },
-    ],
-  },
-  {
-    name: "trades-batch",
-    method: "trades_batch",
-    summary: "Trades on one coin for several wallets at once. Amounts are raw integer strings, unlike `/coins/{mint}/trades`: `baseAmount` is in the coin's smallest unit (6 decimals for these coins) and `quoteAmount` in the quote token's smallest unit (lamports for SOL).",
-    credits: 1,
-    perResults: 20,
-    route: "POST /v1/pumpfun/coins/{mint}/trades/batch",
-    hasBody: true,
-    params: [
-      { name: "mint", flag: "mint", in: "path", kind: "string", list: false, required: true, positional: true, description: "Coin address: a Solana mint or an EVM token (0x)." },
-      { name: "user_addresses", flag: "user-addresses", in: "body", kind: "string", list: true, required: true, positional: true, description: "Wallet addresses (Solana or EVM) to fetch trades for, 1 to 30." },
-      { name: "created_ts", flag: "created-ts", in: "body", kind: "integer", list: false, required: true, positional: true, description: "Coin creation timestamp in milliseconds." },
     ],
   },
   {

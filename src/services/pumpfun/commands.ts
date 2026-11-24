@@ -151,6 +151,7 @@ const RUNNERS: Record<string, Command['run']> = {
       min_usd: params.min_usd as (number | null) | undefined,
       pool: params.pool as (string | null) | undefined,
       venue: params.venue as pumpfun.TradeVenue | undefined,
+      wallets: params.wallets as (string[] | null) | undefined,
     }),
   "clip-counts": (client, { params }) =>
     client.pumpfun.clipCounts({
@@ -223,10 +224,7 @@ const RUNNERS: Record<string, Command['run']> = {
     client.pumpfun.coinsBatch({
       mints: body.mints as string[],
       include_nsfw: body.include_nsfw as boolean | undefined,
-    }),
-  "coins-raw-batch": (client, { body }) =>
-    client.pumpfun.coinsRawBatch({
-      mints: body.mints as string[],
+      chain: body.chain as (pumpfun.MultichainTokenChain | null) | undefined,
     }),
   competition: (client, { params }) =>
     client.pumpfun.competition({
@@ -579,11 +577,6 @@ const RUNNERS: Record<string, Command['run']> = {
     client.pumpfun.tokenHolderCount({
       mint: params.mint as string,
     }),
-  "token-metadata-batch": (client, { body }) =>
-    client.pumpfun.tokenMetadataBatch({
-      addresses: body.addresses as string[],
-      chain: body.chain as (pumpfun.MultichainTokenChain | null) | undefined,
-    }),
   "top-clips": (client, { params }) =>
     client.pumpfun.topClips({
       period: params.period as pumpfun.VodPeriod | undefined,
@@ -609,13 +602,6 @@ const RUNNERS: Record<string, Command['run']> = {
       to: params.to as (number | null) | undefined,
       cursor: params.cursor as (string | null) | undefined,
       limit: params.limit as number | undefined,
-    }),
-  "trades-batch": (client, { params, body }) =>
-    client.pumpfun.tradesBatch({
-      mint: params.mint as string,
-    }, {
-      user_addresses: body.user_addresses as string[],
-      created_ts: body.created_ts as number,
     }),
   "trending-board": (client, { params }) =>
     client.pumpfun.trendingBoard({
