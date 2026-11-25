@@ -18,11 +18,18 @@ const RUNNERS: Record<string, Command['run']> = {
       handle: params.handle as (string | null) | undefined,
       user_id: params.user_id as (string | null) | undefined,
     }),
+  trending: (client) =>
+    client.twitter.getTrending(),
   tweet: (client, { params }) =>
     client.twitter.getTweet({
       url: params.url as string,
       trim: params.trim as (boolean | null) | undefined,
       cache_max_age: params.cache_max_age as ("1d" | "3d" | "7d" | "14d" | "30d" | null) | undefined,
+    }),
+  "user-highlights": (client, { params }) =>
+    client.twitter.getUserHighlights({
+      handle: params.handle as string,
+      cursor: params.cursor as string | undefined,
     }),
   "user-tweets": (client, { params }) =>
     client.twitter.getUserTweets({

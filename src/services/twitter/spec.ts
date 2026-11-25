@@ -39,6 +39,16 @@ export const COMMANDS: CommandSpec[] = [
     ],
   },
   {
+    name: "trending",
+    method: "get_trending",
+    summary: "Returns the 20 posts X shows logged-out visitors as trending today worldwide, in X's order, with text, engagement, media, quoted post, and author data. This fixed window has no cursor.",
+    credits: 2,
+    route: "GET /v1/twitter/trending",
+    hasBody: false,
+    params: [
+    ],
+  },
+  {
     name: "tweet",
     method: "get_tweet",
     summary: "Returns one post with its text, engagement, media, author, long-form note, article, card, edit history, and quoted-post data.",
@@ -49,6 +59,19 @@ export const COMMANDS: CommandSpec[] = [
       { name: "url", flag: "url", in: "query", kind: "string", list: false, required: true, positional: true, description: "Post URL on x.com, twitter.com, mobile.twitter.com or a www. host: /<handle>/status/<id>, /i/status/<id> or /i/web/status/<id>. Trailing segments such as /photo/1 and query strings such as ?s=20 are allowed." },
       { name: "trim", flag: "trim", in: "query", kind: "boolean", list: false, required: false, positional: false, description: "Ignored. The response is the same either way." },
       { name: "cache_max_age", flag: "cache-max-age", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["1d", "3d", "7d", "14d", "30d"], description: "Ignored. Profile data may use a two-minute cache, and every request is charged." },
+    ],
+  },
+  {
+    name: "user-highlights",
+    method: "get_user_highlights",
+    summary: "Returns the posts an account added to its Highlights tab, 20 per page, with text, engagement, media, and author data. Pass `pagination.next_cursor` back as `cursor` for the next page.",
+    credits: 2,
+    route: "GET /v1/twitter/user-highlights",
+    hasBody: false,
+    pagination: { flag: "cursor", nextPath: "pagination.next_cursor" },
+    params: [
+      { name: "handle", flag: "handle", in: "query", kind: "string", list: false, required: true, positional: true, description: "X handle, with or without a leading @: 1 to 15 letters, digits or underscores. x.com's own page names (explore, home, search, ...) are rejected." },
+      { name: "cursor", flag: "cursor", in: "query", kind: "string", list: false, required: false, positional: false, default: "\"\"", description: "The `pagination.next_cursor` of the previous page, passed back unchanged. Leave it empty for the first page." },
     ],
   },
   {
