@@ -33,7 +33,7 @@ export const COMMANDS: CommandSpec[] = [
   {
     name: "comments",
     method: "get_comments",
-    summary: "Comments on a video, 20 per page. Pass a comment's `cid` to `/video/comment/replies` and pass `cursor` back while `has_more` is true.",
+    summary: "Comments on a video, up to 50 per page. Pass a comment's `cid` to `/video/comment/replies` and pass `cursor` back while `has_more` is true.",
     credits: 1,
     route: "GET /v1/tiktok/video/comments",
     hasBody: false,

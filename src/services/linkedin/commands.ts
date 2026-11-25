@@ -42,6 +42,17 @@ const RUNNERS: Record<string, Command['run']> = {
       company_ids: params.company_ids as (string | null) | undefined,
       easy_apply: params.easy_apply as boolean | undefined,
     }),
+  "search-jobs-with-details": (client, { params }) =>
+    client.linkedin.searchJobsWithDetails({
+      cursor: params.cursor as (string | null) | undefined,
+      keywords: params.keywords as (string | null) | undefined,
+      location: params.location as (string | null) | undefined,
+      geo_id: params.geo_id as (number | null) | undefined,
+      distance: params.distance as (number | null) | undefined,
+      posted_within: params.posted_within as (linkedin.PostedWithin | null) | undefined,
+      company_ids: params.company_ids as (string | null) | undefined,
+      easy_apply: params.easy_apply as boolean | undefined,
+    }),
 };
 
 export const COMMAND_LIST: Command[] = COMMANDS.map((spec) => ({ ...spec, run: RUNNERS[spec.name] }));
