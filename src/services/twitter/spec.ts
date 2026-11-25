@@ -41,7 +41,7 @@ export const COMMANDS: CommandSpec[] = [
   {
     name: "trending",
     method: "get_trending",
-    summary: "Returns the 20 posts X shows logged-out visitors as trending today worldwide, in X's order, with text, engagement, media, quoted post, and author data. This fixed window has no cursor.",
+    summary: "Returns the 20 posts trending today worldwide for logged-out visitors, in ranked order, with text, engagement, media, quoted post, and author data. This fixed window has no cursor.",
     credits: 2,
     route: "GET /v1/twitter/trending",
     hasBody: false,
