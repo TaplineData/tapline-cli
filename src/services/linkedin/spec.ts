@@ -90,4 +90,23 @@ export const COMMANDS: CommandSpec[] = [
       { name: "easy_apply", flag: "easy-apply", in: "query", kind: "boolean", list: false, required: false, positional: false, default: "false", description: "Only jobs that accept LinkedIn Easy Apply." },
     ],
   },
+  {
+    name: "search-jobs-with-details",
+    method: "search_jobs_with_details",
+    summary: "Returns jobs matching a keyword and location, 10 per page through a cursor, each with its job page.",
+    credits: 4,
+    route: "GET /v1/linkedin/jobs/search/with-details",
+    hasBody: false,
+    pagination: { flag: "cursor", nextPath: "pagination.next_cursor" },
+    params: [
+      { name: "cursor", flag: "cursor", in: "query", kind: "string", list: false, required: false, positional: false, description: "The `pagination.next_cursor` from the previous page. Omit it, or send it empty, for the first page." },
+      { name: "keywords", flag: "keywords", in: "query", kind: "string", list: false, required: false, positional: false, description: "Words to search job titles, companies and descriptions for. Omit to list every job in `location`." },
+      { name: "location", flag: "location", in: "query", kind: "string", list: false, required: false, positional: false, description: "A place as LinkedIn names it: a country (`United States`), region or city (`Austin, Texas, United States`). Omitted, LinkedIn picks the country of our exit IP." },
+      { name: "geo_id", flag: "geo-id", in: "query", kind: "integer", list: false, required: false, positional: false, description: "LinkedIn's numeric geo id, the `geoId` in a LinkedIn jobs URL (`103644278` is the United States)." },
+      { name: "distance", flag: "distance", in: "query", kind: "integer", list: false, required: false, positional: false, description: "Radius in miles around a city `location`." },
+      { name: "posted_within", flag: "posted-within", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["past_hour", "past_24_hours", "past_week", "past_month"], description: "Only jobs posted within this window." },
+      { name: "company_ids", flag: "company-ids", in: "query", kind: "string", list: false, required: false, positional: false, description: "Comma-separated LinkedIn numeric company ids, up to 20 (the company `id` from `/v1/linkedin/company`)." },
+      { name: "easy_apply", flag: "easy-apply", in: "query", kind: "boolean", list: false, required: false, positional: false, default: "false", description: "Only jobs that accept LinkedIn Easy Apply." },
+    ],
+  },
 ];

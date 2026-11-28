@@ -64,6 +64,22 @@ const RUNNERS: Record<string, Command['run']> = {
       delivered_before: params.delivered_before as (string | null) | undefined,
       sort: params.sort as facebookAdLibrary.AdSort | undefined,
     }),
+  "search-ads-with-transparency": (client, { params }) =>
+    client.facebookAdLibrary.searchAdsWithTransparency({
+      cursor: params.cursor as string | undefined,
+      query: params.query as (string | null) | undefined,
+      page_id: params.page_id as (string | null) | undefined,
+      match: params.match as facebookAdLibrary.AdMatch | undefined,
+      country: params.country as string | undefined,
+      status: params.status as facebookAdLibrary.AdStatus | undefined,
+      ad_type: params.ad_type as facebookAdLibrary.AdType | undefined,
+      media_type: params.media_type as facebookAdLibrary.AdMediaType | undefined,
+      platforms: params.platforms as facebookAdLibrary.AdPlatform[] | undefined,
+      languages: params.languages as string[] | undefined,
+      delivered_after: params.delivered_after as (string | null) | undefined,
+      delivered_before: params.delivered_before as (string | null) | undefined,
+      sort: params.sort as facebookAdLibrary.AdSort | undefined,
+    }),
   "search-advertisers": (client, { params }) =>
     client.facebookAdLibrary.searchAdvertisers({
       query: params.query as string,

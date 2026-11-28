@@ -83,7 +83,7 @@ export const COMMANDS: CommandSpec[] = [
     name: "post-comments",
     method: "get_post_comments",
     summary: "Returns normalized comments. Pass `pagination.next_cursor` as `cursor` while `pagination.has_more` is true.",
-    credits: 1,
+    credits: 2,
     route: "GET /v1/instagram/post/comments",
     hasBody: false,
     pagination: { flag: "cursor", nextPath: "pagination.next_cursor" },
