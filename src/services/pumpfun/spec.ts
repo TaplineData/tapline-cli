@@ -181,17 +181,6 @@ export const COMMANDS: CommandSpec[] = [
     ],
   },
   {
-    name: "callout-leaderboard-stats",
-    method: "callout_leaderboard_stats",
-    summary: "A wallet's standing on the callout leaderboard: weekly and all-time appearances, streaks and podium finishes.",
-    credits: 1,
-    route: "GET /v1/pumpfun/users/{address}/callout-leaderboard-stats",
-    hasBody: false,
-    params: [
-      { name: "address", flag: "address", in: "path", kind: "string", list: false, required: true, positional: true, description: "Wallet address (Solana or EVM) or pump.fun user id (UUID)." },
-    ],
-  },
-  {
     name: "callout-likers",
     method: "callout_likers",
     summary: "Profiles that liked a callout, newest first.",
@@ -357,6 +346,7 @@ export const COMMANDS: CommandSpec[] = [
       { name: "min_usd", flag: "min-usd", in: "query", kind: "number", list: false, required: false, positional: false, description: "Drop trades smaller than this in USD." },
       { name: "pool", flag: "pool", in: "query", kind: "string", list: false, required: false, positional: false, description: "Keep trades in this pool only." },
       { name: "venue", flag: "venue", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["all", "pump"], default: "all", description: "`pump` keeps trades made through a pump.fun surface." },
+      { name: "wallets", flag: "wallets", in: "query", kind: "string", list: true, required: false, positional: false, description: "Keep trades by these wallets only (Solana or EVM), at most 30." },
     ],
   },
   {
@@ -532,7 +522,7 @@ export const COMMANDS: CommandSpec[] = [
   {
     name: "coins-batch",
     method: "coins_batch",
-    summary: "Resolve many mints to full coin records in one call. Unresolved addresses are omitted.",
+    summary: "Resolve many mints to full coin records in one call, Solana mints and EVM tokens alike. Unresolved addresses are omitted.",
     credits: 1,
     perResults: 20,
     route: "POST /v1/pumpfun/coins/batch",
@@ -540,6 +530,7 @@ export const COMMANDS: CommandSpec[] = [
     params: [
       { name: "mints", flag: "mints", in: "body", kind: "string", list: true, required: true, positional: true, description: "Coin addresses (Solana mints or EVM tokens), at most 500." },
       { name: "include_nsfw", flag: "include-nsfw", in: "body", kind: "boolean", list: false, required: false, positional: false, default: "false", description: "Has no effect: pump.fun returns flagged coins on this read either way." },
+      { name: "chain", flag: "chain", in: "body", kind: "string", list: false, required: false, positional: false, choices: ["solana", "base", "bsc", "ethereum", "monad", "robinhood", "hyperevm", "ink", "arc", "megaeth", "xlayer", "polygon", "arbitrum", "avalanche", "optimism", "sei", "tron", "elysium", "unichain"], description: "Look every mint up on this chain and leave out those not on it. Omit to let pump.fun pick each mint's chain." },
     ],
   },
   {
@@ -870,16 +861,6 @@ export const COMMANDS: CommandSpec[] = [
     ],
   },
   {
-    name: "hot-coin",
-    method: "hot_coin",
-    summary: "The coin currently surfaced as hot; `hotCoin` is usually `null`.",
-    credits: 1,
-    route: "GET /v1/pumpfun/coins/hot",
-    hasBody: false,
-    params: [
-    ],
-  },
-  {
     name: "in-memory-coin",
     method: "in_memory_coin",
     summary: "The indexer's in-memory snapshot of a coin, refreshed faster than the coin record. Keys starting with `_` are the indexer's cache bookkeeping and appear on some answers only.",
@@ -1110,17 +1091,6 @@ export const COMMANDS: CommandSpec[] = [
     ],
   },
   {
-    name: "onboarding-suggestions",
-    method: "onboarding_suggestions",
-    summary: "The scored traders suggested during onboarding.",
-    credits: 1,
-    route: "GET /v1/pumpfun/leaderboards/pnl/onboarding-suggestions",
-    hasBody: false,
-    params: [
-      { name: "limit", flag: "limit", in: "query", kind: "integer", list: false, required: false, positional: false, default: "10", description: "Maximum traders to return." },
-    ],
-  },
-  {
     name: "pack-machines",
     method: "pack_machines",
     summary: "Cards left per rarity tier in each Collector Crypt pack machine.",
@@ -1273,7 +1243,7 @@ export const COMMANDS: CommandSpec[] = [
     hasBody: false,
     params: [
       { name: "chain", flag: "chain", in: "path", kind: "string", list: false, required: true, positional: true, choices: ["solana", "base", "bsc", "ethereum", "monad", "robinhood", "hyperevm", "ink", "arc", "megaeth", "xlayer", "polygon", "arbitrum", "avalanche", "optimism", "sei", "tron", "elysium", "unichain"], description: "Chain the pool trades on." },
-      { name: "pool", flag: "pool", in: "path", kind: "string", list: false, required: true, positional: true, description: "Pool address: a base58 address on Solana; on an EVM chain a 0x pair address, or a 32-byte 0x pool id for Uniswap v4 pools. `poolAddress` on `/tokens/batch`." },
+      { name: "pool", flag: "pool", in: "path", kind: "string", list: false, required: true, positional: true, description: "Pool address: a base58 address on Solana; on an EVM chain a 0x pair address, or a 32-byte 0x pool id for Uniswap v4 pools." },
       { name: "token_address", flag: "token-address", in: "query", kind: "string", list: false, required: false, positional: false, description: "Token the pool is read for. On Solana pump.fun then answers that token's main pool whatever `pool` says; EVM chains ignore it." },
     ],
   },
@@ -1680,19 +1650,6 @@ export const COMMANDS: CommandSpec[] = [
     hasBody: false,
     params: [
       { name: "mint", flag: "mint", in: "path", kind: "string", list: false, required: true, positional: true, description: "Coin address: a Solana mint or an EVM token (0x)." },
-    ],
-  },
-  {
-    name: "token-metadata-batch",
-    method: "token_metadata_batch",
-    summary: "Look up metadata for up to 50 tokens across chains in one call.",
-    credits: 1,
-    perResults: 20,
-    route: "POST /v1/pumpfun/tokens/batch",
-    hasBody: true,
-    params: [
-      { name: "addresses", flag: "addresses", in: "body", kind: "string", list: true, required: true, positional: true, description: "Token addresses (Solana mints or EVM tokens) on any mix of chains, 1 to 50. EVM addresses come back lowercased; addresses pump.fun cannot resolve are left out." },
-      { name: "chain", flag: "chain", in: "body", kind: "string", list: false, required: false, positional: false, choices: ["solana", "base", "bsc", "ethereum", "monad", "robinhood", "hyperevm", "ink", "arc", "megaeth", "xlayer", "polygon", "arbitrum", "avalanche", "optimism", "sei", "tron", "elysium", "unichain"], description: "Look every address up on this chain and leave out those not on it. Omit to let pump.fun pick each address's chain." },
     ],
   },
   {

@@ -78,10 +78,6 @@ const RUNNERS: Record<string, Command['run']> = {
     client.pumpfun.callout({
       callout_id: params.callout_id as string,
     }),
-  "callout-leaderboard-stats": (client, { params }) =>
-    client.pumpfun.calloutLeaderboardStats({
-      address: params.address as string,
-    }),
   "callout-likers": (client, { params }) =>
     client.pumpfun.calloutLikers({
       callout_id: params.callout_id as string,
@@ -165,6 +161,7 @@ const RUNNERS: Record<string, Command['run']> = {
       min_usd: params.min_usd as (number | null) | undefined,
       pool: params.pool as (string | null) | undefined,
       venue: params.venue as pumpfun.TradeVenue | undefined,
+      wallets: params.wallets as (string[] | null) | undefined,
     }),
   "clip-counts": (client, { params }) =>
     client.pumpfun.clipCounts({
@@ -244,6 +241,7 @@ const RUNNERS: Record<string, Command['run']> = {
     client.pumpfun.coinsBatch({
       mints: body.mints as string[],
       include_nsfw: body.include_nsfw as boolean | undefined,
+      chain: body.chain as (pumpfun.MultichainTokenChain | null) | undefined,
     }),
   competition: (client, { params }) =>
     client.pumpfun.competition({
@@ -383,8 +381,6 @@ const RUNNERS: Record<string, Command['run']> = {
       page: params.page as (number | null) | undefined,
       updates_limit: params.updates_limit as (number | null) | undefined,
     }),
-  "hot-coin": (client) =>
-    client.pumpfun.hotCoin(),
   "in-memory-coin": (client, { params }) =>
     client.pumpfun.inMemoryCoin({
       mint: params.mint as string,
@@ -487,10 +483,6 @@ const RUNNERS: Record<string, Command['run']> = {
       max_callout_market_cap_usd: params.max_callout_market_cap_usd as (number | null) | undefined,
       min_market_cap_usd: params.min_market_cap_usd as (number | null) | undefined,
       max_market_cap_usd: params.max_market_cap_usd as (number | null) | undefined,
-    }),
-  "onboarding-suggestions": (client, { params }) =>
-    client.pumpfun.onboardingSuggestions({
-      limit: params.limit as number | undefined,
     }),
   "pack-machines": (client) =>
     client.pumpfun.packMachines(),
@@ -754,11 +746,6 @@ const RUNNERS: Record<string, Command['run']> = {
   "token-holder-count": (client, { params }) =>
     client.pumpfun.tokenHolderCount({
       mint: params.mint as string,
-    }),
-  "token-metadata-batch": (client, { body }) =>
-    client.pumpfun.tokenMetadataBatch({
-      addresses: body.addresses as string[],
-      chain: body.chain as (pumpfun.MultichainTokenChain | null) | undefined,
     }),
   "top-clips": (client, { params }) =>
     client.pumpfun.topClips({
