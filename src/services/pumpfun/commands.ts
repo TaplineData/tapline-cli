@@ -78,10 +78,6 @@ const RUNNERS: Record<string, Command['run']> = {
     client.pumpfun.callout({
       callout_id: params.callout_id as string,
     }),
-  "callout-leaderboard-stats": (client, { params }) =>
-    client.pumpfun.calloutLeaderboardStats({
-      address: params.address as string,
-    }),
   "callout-likers": (client, { params }) =>
     client.pumpfun.calloutLikers({
       callout_id: params.callout_id as string,
@@ -336,8 +332,6 @@ const RUNNERS: Record<string, Command['run']> = {
       page: params.page as (number | null) | undefined,
       updates_limit: params.updates_limit as (number | null) | undefined,
     }),
-  "hot-coin": (client) =>
-    client.pumpfun.hotCoin(),
   "in-memory-coin": (client, { params }) =>
     client.pumpfun.inMemoryCoin({
       mint: params.mint as string,
@@ -435,10 +429,6 @@ const RUNNERS: Record<string, Command['run']> = {
       max_callout_market_cap_usd: params.max_callout_market_cap_usd as (number | null) | undefined,
       min_market_cap_usd: params.min_market_cap_usd as (number | null) | undefined,
       max_market_cap_usd: params.max_market_cap_usd as (number | null) | undefined,
-    }),
-  "onboarding-suggestions": (client, { params }) =>
-    client.pumpfun.onboardingSuggestions({
-      limit: params.limit as number | undefined,
     }),
   "payouts-leaderboard": (client, { params }) =>
     client.pumpfun.payoutsLeaderboard({

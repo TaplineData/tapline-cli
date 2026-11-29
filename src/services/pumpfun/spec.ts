@@ -181,17 +181,6 @@ export const COMMANDS: CommandSpec[] = [
     ],
   },
   {
-    name: "callout-leaderboard-stats",
-    method: "callout_leaderboard_stats",
-    summary: "A wallet's standing on the callout leaderboard: weekly and all-time appearances, streaks and podium finishes.",
-    credits: 1,
-    route: "GET /v1/pumpfun/users/{address}/callout-leaderboard-stats",
-    hasBody: false,
-    params: [
-      { name: "address", flag: "address", in: "path", kind: "string", list: false, required: true, positional: true, description: "Wallet address (Solana or EVM) or pump.fun user id (UUID)." },
-    ],
-  },
-  {
     name: "callout-likers",
     method: "callout_likers",
     summary: "Profiles that liked a callout, newest first.",
@@ -755,16 +744,6 @@ export const COMMANDS: CommandSpec[] = [
     ],
   },
   {
-    name: "hot-coin",
-    method: "hot_coin",
-    summary: "The coin currently surfaced as hot; `hotCoin` is usually `null`.",
-    credits: 1,
-    route: "GET /v1/pumpfun/coins/hot",
-    hasBody: false,
-    params: [
-    ],
-  },
-  {
     name: "in-memory-coin",
     method: "in_memory_coin",
     summary: "The indexer's in-memory snapshot of a coin, refreshed faster than the coin record. Keys starting with `_` are the indexer's cache bookkeeping and appear on some answers only.",
@@ -979,17 +958,6 @@ export const COMMANDS: CommandSpec[] = [
       { name: "max_callout_market_cap_usd", flag: "max-callout-market-cap-usd", in: "query", kind: "number", list: false, required: false, positional: false, description: "Keep callouts made when the coin's market cap was at most this." },
       { name: "min_market_cap_usd", flag: "min-market-cap-usd", in: "query", kind: "number", list: false, required: false, positional: false, description: "Keep coins whose current market cap in USD is at least this." },
       { name: "max_market_cap_usd", flag: "max-market-cap-usd", in: "query", kind: "number", list: false, required: false, positional: false, description: "Keep coins whose current market cap in USD is at most this." },
-    ],
-  },
-  {
-    name: "onboarding-suggestions",
-    method: "onboarding_suggestions",
-    summary: "The scored traders suggested during onboarding.",
-    credits: 1,
-    route: "GET /v1/pumpfun/leaderboards/pnl/onboarding-suggestions",
-    hasBody: false,
-    params: [
-      { name: "limit", flag: "limit", in: "query", kind: "integer", list: false, required: false, positional: false, default: "10", description: "Maximum traders to return." },
     ],
   },
   {
