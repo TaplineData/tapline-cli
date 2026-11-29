@@ -20,6 +20,7 @@ interface Call {
   method: string;
   url: string;
   apiKey: string | undefined;
+  clientHeader: string | string[] | undefined;
   body: unknown;
 }
 
@@ -51,6 +52,7 @@ class Stub {
       method: request.method ?? '',
       url: request.url ?? '',
       apiKey: request.headers['x-api-key'] as string | undefined,
+      clientHeader: request.headers['x-tapline-client'],
       body: raw === '' ? undefined : (JSON.parse(raw) as unknown),
     });
   }
@@ -118,6 +120,15 @@ describe('the tapline command', () => {
     assert.equal(stub.last.apiKey, 'env-key');
     assert.match(result.data, /results: \d+ item\(s\)/);
     assert.match(result.notes, new RegExp(`rerun with --cursor ${SEARCH.pagination.next_cursor}`));
+  });
+
+  test('names itself and its own version in X-Tapline-Client', async () => {
+    const manifest = JSON.parse(readFileSync(join(HERE, '..', 'package.json'), 'utf8')) as { version: string };
+
+    await call(['youtube', 'search', 'learn typescript']);
+
+    assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
+    assert.equal(stub.last.clientHeader, `cli/${manifest.version}`);
   });
 
   test('--json prints the response unchanged, and nothing else reaches stdout', async () => {

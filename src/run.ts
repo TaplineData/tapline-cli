@@ -85,6 +85,7 @@ async function runCommand(service: Service, command: Command, argv: string[], ou
   const client = new TaplineClient({
     apiKey: resolved.key,
     baseUrl: globals.baseUrl,
+    headers: { 'X-Tapline-Client': `cli/${version()}` },
     retry: globals.maxRetries === undefined ? undefined : { maxRetries: globals.maxRetries },
   });
   const result = await command.run(client, input);
