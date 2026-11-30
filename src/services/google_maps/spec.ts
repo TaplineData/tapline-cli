@@ -93,7 +93,7 @@ export const COMMANDS: CommandSpec[] = [
     name: "list-reviews",
     method: "list_reviews",
     summary: "List a place's reviews.",
-    credits: 2,
+    credits: 3,
     route: "GET /v1/google-maps/places/{feature_id}/reviews",
     hasBody: false,
     pagination: { flag: "cursor", nextPath: "pagination.next_cursor" },
