@@ -12,7 +12,7 @@ export const COMMANDS: CommandSpec[] = [
     hasBody: false,
     params: [
       { name: "prompt", flag: "prompt", in: "query", kind: "string", list: false, required: true, positional: true, description: "The question to ask, up to 1,500 characters." },
-      { name: "country", flag: "country", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["us", "gb", "ca", "au", "nz", "ie", "de", "at", "ch", "fr", "be", "nl", "es", "pt", "it", "se", "no", "dk", "fi", "pl", "br", "mx", "ar", "cl", "co", "in", "jp", "kr", "sg", "ph", "my", "id", "za", "ae"], default: "us", description: "Country to ask from, any letter case, such as `us`." },
+      { name: "country", flag: "country", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["ae", "ar", "at", "au", "be", "br", "ca", "ch", "cl", "co", "de", "dk", "es", "fi", "fr", "gb", "id", "ie", "in", "it", "jp", "kr", "mx", "my", "nl", "no", "nz", "ph", "pl", "pt", "se", "sg", "us", "za"], default: "us", description: "Country to ask from, any letter case, such as `us`." },
       { name: "retry_on_refusal", flag: "retry-on-refusal", in: "query", kind: "boolean", list: false, required: false, positional: false, default: "false", description: "Ask once more when moderation blocks ChatGPT's answer. Each answered attempt is charged, so a retried refusal costs twice." },
     ],
   },
