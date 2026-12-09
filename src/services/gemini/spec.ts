@@ -13,6 +13,7 @@ export const COMMANDS: CommandSpec[] = [
     params: [
       { name: "prompt", flag: "prompt", in: "query", kind: "string", list: false, required: true, positional: true, description: "The question to ask, up to 1,500 characters." },
       { name: "country", flag: "country", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["ae", "ar", "at", "au", "be", "br", "ca", "ch", "cl", "co", "de", "dk", "es", "fi", "fr", "gb", "id", "ie", "in", "it", "jp", "kr", "mx", "my", "nl", "no", "nz", "ph", "pl", "pt", "se", "sg", "us", "za"], default: "us", description: "Country to ask from, any letter case, such as `us`." },
+      { name: "retry_on_refusal", flag: "retry-on-refusal", in: "query", kind: "boolean", list: false, required: false, positional: false, default: "false", description: "Ask once more when Gemini refuses the prompt. Each answered attempt is charged, so a retried refusal costs twice." },
     ],
   },
 ];

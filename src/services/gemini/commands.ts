@@ -10,6 +10,7 @@ const RUNNERS: Record<string, Command['run']> = {
     client.gemini.answer({
       prompt: params.prompt as string,
       country: params.country as gemini.GeminiCountry | undefined,
+      retry_on_refusal: params.retry_on_refusal as boolean | undefined,
     }),
 };
 
