@@ -7,7 +7,7 @@ export const COMMANDS: CommandSpec[] = [
     name: "answer",
     method: "answer",
     summary: "Ask Gemini a question and get its answer with the sources it cites. A failed answer is not charged.",
-    credits: 2,
+    credits: 5,
     route: "GET /v1/gemini/answer",
     hasBody: false,
     params: [
