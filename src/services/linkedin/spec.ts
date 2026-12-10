@@ -4,6 +4,17 @@ import type { CommandSpec } from '../../runtime/types.js';
 
 export const COMMANDS: CommandSpec[] = [
   {
+    name: "ad",
+    method: "get_ad",
+    summary: "Returns one Ad Library ad with its creative, call to action, run dates, impressions by country and targeting.",
+    credits: 3,
+    route: "GET /v1/linkedin/ad",
+    hasBody: false,
+    params: [
+      { name: "url", flag: "url", in: "query", kind: "string", list: false, required: true, positional: true, description: "A LinkedIn Ad Library ad URL, `https://www.linkedin.com/ad-library/detail/<id>`; the `url` of an `/ads/search` result works." },
+    ],
+  },
+  {
     name: "company",
     method: "get_company",
     summary: "Returns a company, school, or showcase page with its headcount, similar pages and newest 10 posts.",
@@ -72,6 +83,25 @@ export const COMMANDS: CommandSpec[] = [
     ],
   },
   {
+    name: "search-ads",
+    method: "search_ads",
+    summary: "Searches the Ad Library by advertiser, keyword, payer, country or date, 24 ads per page, newest first.",
+    credits: 3,
+    route: "GET /v1/linkedin/ads/search",
+    hasBody: false,
+    pagination: { flag: "cursor", nextPath: "pagination.next_cursor" },
+    params: [
+      { name: "cursor", flag: "cursor", in: "query", kind: "string", list: false, required: false, positional: false, description: "The `pagination.next_cursor` from the previous page. Omit it, or send it empty, for the first page." },
+      { name: "advertiser", flag: "advertiser", in: "query", kind: "string", list: false, required: false, positional: false, description: "The advertiser's name as LinkedIn shows it; LinkedIn matches pages whose name contains it." },
+      { name: "keyword", flag: "keyword", in: "query", kind: "string", list: false, required: false, positional: false, description: "A word or phrase in the ad." },
+      { name: "payer", flag: "payer", in: "query", kind: "string", list: false, required: false, positional: false, description: "The name on the ad's `Paid for by` line." },
+      { name: "countries", flag: "countries", in: "query", kind: "string", list: false, required: false, positional: false, description: "Comma-separated ISO country codes, up to 50: only ads shown in these countries." },
+      { name: "date_range", flag: "date-range", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["last_30_days", "current_month", "current_year", "last_year"], description: "Only ads that ran in this window." },
+      { name: "start_date", flag: "start-date", in: "query", kind: "string", list: false, required: false, positional: false, description: "Start of a custom range, `YYYY-MM-DD`, within the past year; send with `end_date`." },
+      { name: "end_date", flag: "end-date", in: "query", kind: "string", list: false, required: false, positional: false, description: "End of a custom range, `YYYY-MM-DD`, before today; send with `start_date`." },
+    ],
+  },
+  {
     name: "search-jobs",
     method: "search_jobs",
     summary: "Returns jobs matching a keyword and location, 10 per page through a cursor, up to 1,000.",
@@ -107,6 +137,34 @@ export const COMMANDS: CommandSpec[] = [
       { name: "posted_within", flag: "posted-within", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["past_hour", "past_24_hours", "past_week", "past_month"], description: "Only jobs posted within this window." },
       { name: "company_ids", flag: "company-ids", in: "query", kind: "string", list: false, required: false, positional: false, description: "Comma-separated LinkedIn numeric company ids, up to 20 (the company `id` from `/v1/linkedin/company`)." },
       { name: "easy_apply", flag: "easy-apply", in: "query", kind: "boolean", list: false, required: false, positional: false, default: "false", description: "Only jobs that accept LinkedIn Easy Apply." },
+    ],
+  },
+  {
+    name: "search-linkedin-people",
+    method: "search_linkedin_people",
+    summary: "Searches public profiles by keyword, such as a role and a city, about 15 people per page.",
+    credits: 20,
+    route: "GET /v1/linkedin/people/search",
+    hasBody: false,
+    pagination: { flag: "cursor", nextPath: "pagination.next_cursor" },
+    params: [
+      { name: "query", flag: "query", in: "query", kind: "string", list: false, required: true, positional: true, description: "Words to find in public LinkedIn profiles, such as a role, an industry and a city. Quotes and `-term` work; operators such as `site:` don't." },
+      { name: "country", flag: "country", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["ar", "at", "au", "be", "br", "ca", "ch", "cl", "cn", "de", "dk", "es", "fi", "fr", "gb", "hk", "ie", "in", "it", "jp", "kr", "mx", "nl", "no", "nz", "ph", "pt", "ru", "se", "sg", "tw", "us"], default: "us", description: "Country to search from, any letter case; local searches find more people from that country." },
+      { name: "cursor", flag: "cursor", in: "query", kind: "string", list: false, required: false, positional: false, default: "\"\"", description: "`pagination.next_cursor` from the previous page; empty for the first. Send it with the same query and country." },
+    ],
+  },
+  {
+    name: "search-linkedin-posts",
+    method: "search_linkedin_posts",
+    summary: "Searches public posts by keyword, 20 per page, most relevant first.",
+    credits: 5,
+    route: "GET /v1/linkedin/posts/search",
+    hasBody: false,
+    pagination: { flag: "cursor", nextPath: "pagination.next_cursor" },
+    params: [
+      { name: "query", flag: "query", in: "query", kind: "string", list: false, required: true, positional: true, description: "Words to find in public LinkedIn posts. Quotes and `-term` work; `site:` and `intitle:`-style operators don't." },
+      { name: "date_posted", flag: "date-posted", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["any", "past_day", "past_week", "past_month", "past_year"], default: "any", description: "Only posts from the past day, week, month or year. Few posts from the past month are indexed." },
+      { name: "cursor", flag: "cursor", in: "query", kind: "string", list: false, required: false, positional: false, default: "\"\"", description: "`pagination.next_cursor` from the previous page; empty for the first. Send it with the same filters. Brave serves 6 pages on `/search` and 2 on `/news` and `/videos`." },
     ],
   },
 ];

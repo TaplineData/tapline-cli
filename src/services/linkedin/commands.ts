@@ -6,6 +6,10 @@ import type { Command } from '../../runtime/types.js';
 import { COMMANDS } from './spec.js';
 
 const RUNNERS: Record<string, Command['run']> = {
+  ad: (client, { params }) =>
+    client.linkedin.getAd({
+      url: params.url as string,
+    }),
   company: (client, { params }) =>
     client.linkedin.getCompany({
       url: params.url as string,
@@ -31,6 +35,17 @@ const RUNNERS: Record<string, Command['run']> = {
     client.linkedin.getProfile({
       url: params.url as string,
     }),
+  "search-ads": (client, { params }) =>
+    client.linkedin.searchAds({
+      cursor: params.cursor as (string | null) | undefined,
+      advertiser: params.advertiser as (string | null) | undefined,
+      keyword: params.keyword as (string | null) | undefined,
+      payer: params.payer as (string | null) | undefined,
+      countries: params.countries as (string | null) | undefined,
+      date_range: params.date_range as (linkedin.LinkedinAdDateRange | null) | undefined,
+      start_date: params.start_date as (string | null) | undefined,
+      end_date: params.end_date as (string | null) | undefined,
+    }),
   "search-jobs": (client, { params }) =>
     client.linkedin.searchJobs({
       cursor: params.cursor as (string | null) | undefined,
@@ -52,6 +67,18 @@ const RUNNERS: Record<string, Command['run']> = {
       posted_within: params.posted_within as (linkedin.PostedWithin | null) | undefined,
       company_ids: params.company_ids as (string | null) | undefined,
       easy_apply: params.easy_apply as boolean | undefined,
+    }),
+  "search-linkedin-people": (client, { params }) =>
+    client.linkedin.searchLinkedinPeople({
+      query: params.query as string,
+      country: params.country as linkedin.LinkedinPeopleSearchCountry | undefined,
+      cursor: params.cursor as string | undefined,
+    }),
+  "search-linkedin-posts": (client, { params }) =>
+    client.linkedin.searchLinkedinPosts({
+      query: params.query as string,
+      date_posted: params.date_posted as linkedin.BraveSearchFreshness | undefined,
+      cursor: params.cursor as string | undefined,
     }),
 };
 

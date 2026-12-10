@@ -54,6 +54,12 @@ const RUNNERS: Record<string, Command['run']> = {
       trim: params.trim as boolean | undefined,
       cache_max_age: params.cache_max_age as (instagram.GetProfileParamsCacheMaxAge | null) | undefined,
     }),
+  "search-instagram-users": (client, { params }) =>
+    client.instagram.searchInstagramUsers({
+      query: params.query as string,
+      country: params.country as instagram.InstagramUserSearchCountry | undefined,
+      cursor: params.cursor as string | undefined,
+    }),
   "search-popular": (client, { params }) =>
     client.instagram.searchPopular({
       query: params.query as string,
