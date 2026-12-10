@@ -1,6 +1,6 @@
 {
   "name": "@tapline/cli",
-  "version": "0.1.31",
+  "version": "0.1.32",
   "description": "Command-line access to Tapline's web scraping APIs for YouTube, Airbnb, GMGN, GeckoTerminal, GoPlus Security, Pons Family, Twitter (X), Pinterest, Instagram, Pump.fun, TikTok, Birdeye, LinkedIn, imovelweb, Zillow, Expedia, Brave Search, Bing, Indeed, Facebook Ad Library, Facebook Marketplace, Facebook, Google Maps and DuckDuckGo.",
   "license": "MIT",
   "type": "module",
