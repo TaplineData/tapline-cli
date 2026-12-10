@@ -142,13 +142,13 @@ export const COMMANDS: CommandSpec[] = [
   {
     name: "search-linkedin-people",
     method: "search_linkedin_people",
-    summary: "Searches public profiles by keyword, such as a role and a city, about 15 people per page.",
+    summary: "Finds public profiles by keyword, such as a role and a city, from the Bing and DuckDuckGo web indexes. About 15 people per page.",
     credits: 20,
     route: "GET /v1/linkedin/people/search",
     hasBody: false,
     pagination: { flag: "cursor", nextPath: "pagination.next_cursor" },
     params: [
-      { name: "query", flag: "query", in: "query", kind: "string", list: false, required: true, positional: true, description: "Words to find in public LinkedIn profiles, such as a role, an industry and a city. Quotes and `-term` work; operators such as `site:` don't." },
+      { name: "query", flag: "query", in: "query", kind: "string", list: false, required: true, positional: true, description: "Words to find in public LinkedIn profiles, such as a role, an industry and a city. Quotes and `-term` work." },
       { name: "country", flag: "country", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["ar", "at", "au", "be", "br", "ca", "ch", "cl", "cn", "de", "dk", "es", "fi", "fr", "gb", "hk", "ie", "in", "it", "jp", "kr", "mx", "nl", "no", "nz", "ph", "pt", "ru", "se", "sg", "tw", "us"], default: "us", description: "Country to search from, any letter case; local searches find more people from that country." },
       { name: "cursor", flag: "cursor", in: "query", kind: "string", list: false, required: false, positional: false, default: "\"\"", description: "`pagination.next_cursor` from the previous page; empty for the first. Send it with the same query and country." },
     ],

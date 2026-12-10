@@ -121,13 +121,13 @@ export const COMMANDS: CommandSpec[] = [
   {
     name: "search-instagram-users",
     method: "search_instagram_users",
-    summary: "Searches public accounts by keyword, such as a niche and a city, about 20 per page.",
+    summary: "Finds public accounts by keyword, such as a niche and a city, from the Brave and DuckDuckGo web indexes. About 20 per page.",
     credits: 7,
     route: "GET /v1/instagram/search/users",
     hasBody: false,
     pagination: { flag: "cursor", nextPath: "pagination.next_cursor" },
     params: [
-      { name: "query", flag: "query", in: "query", kind: "string", list: false, required: true, positional: true, description: "Words to find in public Instagram accounts' names, handles and bios, such as a niche and a city. Quotes and `-term` work; operators such as `site:` don't." },
+      { name: "query", flag: "query", in: "query", kind: "string", list: false, required: true, positional: true, description: "Words to find in public Instagram accounts' names, handles and bios, such as a niche and a city. Quotes and `-term` work." },
       { name: "country", flag: "country", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["ar", "at", "au", "be", "br", "ca", "ch", "cl", "cn", "de", "dk", "es", "fi", "fr", "gb", "gr", "hk", "id", "in", "it", "jp", "kr", "mx", "my", "nl", "no", "nz", "ph", "pl", "pt", "ru", "sa", "se", "sg", "tr", "tw", "us", "za"], default: "us", description: "Country to search from, any letter case." },
       { name: "cursor", flag: "cursor", in: "query", kind: "string", list: false, required: false, positional: false, default: "\"\"", description: "`pagination.next_cursor` from the previous page; empty for the first. Send it with the same query and country." },
     ],
@@ -135,7 +135,7 @@ export const COMMANDS: CommandSpec[] = [
   {
     name: "search-popular",
     method: "search_popular",
-    summary: "Returns popular posts and page context. Context fields are null on later pages because only the first page carries them.",
+    summary: "Returns popular posts and page context; context fields are null after page 1. Only common topics have a popular page: other phrases answer 404 and cost nothing. User search finds accounts for any words.",
     credits: 3,
     route: "GET /v1/instagram/search/popular",
     hasBody: false,
