@@ -74,10 +74,10 @@ const RUNNERS: Record<string, Command['run']> = {
       country: params.country as linkedin.LinkedinPeopleSearchCountry | undefined,
       cursor: params.cursor as string | undefined,
     }),
-  "search-linkedin-posts": (client, { params }) =>
-    client.linkedin.searchLinkedinPosts({
+  "search-posts": (client, { params }) =>
+    client.linkedin.searchPosts({
       query: params.query as string,
-      date_posted: params.date_posted as linkedin.BraveSearchFreshness | undefined,
+      date_posted: params.date_posted as linkedin.LinkedinPostsDatePosted | undefined,
       cursor: params.cursor as string | undefined,
     }),
 };

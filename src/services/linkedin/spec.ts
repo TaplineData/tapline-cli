@@ -154,8 +154,8 @@ export const COMMANDS: CommandSpec[] = [
     ],
   },
   {
-    name: "search-linkedin-posts",
-    method: "search_linkedin_posts",
+    name: "search-posts",
+    method: "search_posts",
     summary: "Searches public posts by keyword, 20 per page, most relevant first.",
     credits: 5,
     route: "GET /v1/linkedin/posts/search",
@@ -164,7 +164,7 @@ export const COMMANDS: CommandSpec[] = [
     params: [
       { name: "query", flag: "query", in: "query", kind: "string", list: false, required: true, positional: true, description: "Words to find in public LinkedIn posts. Quotes and `-term` work; `site:` and `intitle:`-style operators don't." },
       { name: "date_posted", flag: "date-posted", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["any", "past_day", "past_week", "past_month", "past_year"], default: "any", description: "Only posts from the past day, week, month or year. Few posts from the past month are indexed." },
-      { name: "cursor", flag: "cursor", in: "query", kind: "string", list: false, required: false, positional: false, default: "\"\"", description: "`pagination.next_cursor` from the previous page; empty for the first. Send it with the same filters. Brave serves 6 pages on `/search` and 2 on `/news` and `/videos`." },
+      { name: "cursor", flag: "cursor", in: "query", kind: "string", list: false, required: false, positional: false, default: "\"\"", description: "`pagination.next_cursor` from the previous page; empty for the first. Send it with the same `query` and `date_posted`. Up to 6 pages." },
     ],
   },
 ];
