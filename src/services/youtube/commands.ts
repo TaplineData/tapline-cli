@@ -45,7 +45,7 @@ const RUNNERS: Record<string, Command['run']> = {
   playlist: (client, { params }) =>
     client.youtube.getPlaylist({
       playlist_id: params.playlist_id as string,
-      limit: params.limit as number | undefined,
+      cursor: params.cursor as string | undefined,
     }),
   search: (client, { params }) =>
     client.youtube.search({

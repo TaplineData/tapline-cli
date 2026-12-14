@@ -140,6 +140,21 @@ export const COMMANDS: CommandSpec[] = [
     ],
   },
   {
+    name: "search-linkedin-company-employees",
+    method: "search_linkedin_company_employees",
+    summary: "Lists a company's current employees from the Bing and DuckDuckGo web indexes, optionally by seniority. About 10 people per page.",
+    credits: 20,
+    route: "GET /v1/linkedin/company/employees",
+    hasBody: false,
+    pagination: { flag: "cursor", nextPath: "pagination.next_cursor" },
+    params: [
+      { name: "country", flag: "country", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["ar", "at", "au", "be", "br", "ca", "ch", "cl", "cn", "de", "dk", "es", "fi", "fr", "gb", "hk", "ie", "in", "it", "jp", "kr", "mx", "nl", "no", "nz", "ph", "pt", "ru", "se", "sg", "tw", "us"], default: "us", description: "Country to search from, any letter case; local searches find more people from that country." },
+      { name: "cursor", flag: "cursor", in: "query", kind: "string", list: false, required: false, positional: false, default: "\"\"", description: "`pagination.next_cursor` from the previous page; empty for the first. Send it with the same url and seniority." },
+      { name: "url", flag: "url", in: "query", kind: "string", list: false, required: true, positional: true, description: "A LinkedIn company, school or showcase page URL: `https://www.linkedin.com/company/<slug>/`, `/school/<slug>/` or `/showcase/<slug>/`, on any LinkedIn host. Trailing tabs such as `/about/` are ignored. Use the page's name URL: LinkedIn does not show numeric-id URLs such as `/company/1035/` to logged-out visitors, so those are rejected with 422. The scheme is optional (`linkedin.com/company/shopify`)." },
+      { name: "seniority", flag: "seniority", in: "query", kind: "string", list: false, required: false, positional: false, description: "Comma-separated seniority levels, any letter case: only people whose headline names one. `owner` (founder, owner, partner), `cxo`, `vp`, `director` (director, head of), `manager` (manager, lead), `senior` (senior, staff, principal), `entry` (junior, associate, assistant), `training` (intern, trainee, apprentice)." },
+    ],
+  },
+  {
     name: "search-linkedin-people",
     method: "search_linkedin_people",
     summary: "Finds public profiles by keyword, such as a role and a city, from the Bing and DuckDuckGo web indexes. About 15 people per page.",

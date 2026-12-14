@@ -50,6 +50,7 @@ const RUNNERS: Record<string, Command['run']> = {
       trim: params.trim as (boolean | null) | undefined,
       handle: params.handle as (string | null) | undefined,
       user_id: params.user_id as (string | null) | undefined,
+      sec_uid: params.sec_uid as (string | null) | undefined,
     }),
   "search-hashtag": (client, { params }) =>
     client.tiktok.searchHashtag({

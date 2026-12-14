@@ -44,13 +44,15 @@ export const COMMANDS: CommandSpec[] = [
   {
     name: "advertiser",
     method: "get_advertiser",
-    summary: "Get an advertiser's Ad Library profile and the first page of its active ads. `/ad-library/ads` with `page_id` pages through the rest.",
+    summary: "Get an advertiser's Ad Library profile and its active ads, most impressions first; `cursor` pages through the ads.",
     credits: 3,
     route: "GET /v1/facebook/ad-library/advertisers/{page_id}",
     hasBody: false,
+    pagination: { flag: "cursor", nextPath: "ads.pagination.next_cursor" },
     params: [
       { name: "page_id", flag: "page-id", in: "path", kind: "string", list: false, required: true, positional: true, description: "The advertiser's `page_id`: `page.page_id` of an ad or `advertisers[].page.page_id` from `/ad-library/advertisers/search`." },
       { name: "country", flag: "country", in: "query", kind: "string", list: false, required: false, positional: false, default: "ALL", description: "ISO 3166-1 alpha-2 country, upper case, or `ALL`." },
+      { name: "cursor", flag: "cursor", in: "query", kind: "string", list: false, required: false, positional: false, default: "\"\"", description: "`ads.pagination.next_cursor` from the previous page; empty for the first page, the only one with the profile." },
     ],
   },
   {

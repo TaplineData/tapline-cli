@@ -94,13 +94,14 @@ export const COMMANDS: CommandSpec[] = [
   {
     name: "playlist",
     method: "get_playlist",
-    summary: "Get a playlist and its videos.",
+    summary: "Get a playlist and its videos: about 100 per page.",
     credits: 2,
     route: "GET /v1/youtube/playlist/{playlist_id}",
     hasBody: false,
+    pagination: { flag: "cursor", nextPath: "pagination.next_cursor" },
     params: [
       { name: "playlist_id", flag: "playlist-id", in: "path", kind: "string", list: false, required: true, positional: true, description: "YouTube playlist ID (2\u2013150 URL-safe characters)." },
-      { name: "limit", flag: "limit", in: "query", kind: "integer", list: false, required: false, positional: false, default: "50", description: "Maximum playlist entries to return (1\u2013100)." },
+      { name: "cursor", flag: "cursor", in: "query", kind: "string", list: false, required: false, positional: false, default: "\"\"", description: "`pagination.next_cursor` from the last page; empty for the first." },
     ],
   },
   {
@@ -143,7 +144,7 @@ export const COMMANDS: CommandSpec[] = [
     hasBody: false,
     params: [
       { name: "video_id", flag: "video-id", in: "path", kind: "string", list: false, required: true, positional: true, description: "YouTube video ID or a supported video URL, normalized to the eleven-character video ID. URLs may use watch?v=, youtu.be/, shorts/, embed/, or live/ forms." },
-      { name: "language", flag: "language", in: "query", kind: "string", list: false, required: false, positional: false, default: "en", description: "YouTube-compatible language tag with a registered two- or three-letter primary code and optional script/region (for example pt-BR, es-419, zh-Hans, en-orig). Must exactly match a subtitle track the video has; YouTube auto-translation is not available. A track `id` from /subtitles/tracks (for example en.uYU-mmqFLq8) requests that exact track." },
+      { name: "language", flag: "language", in: "query", kind: "string", list: false, required: false, positional: false, default: "en", description: "YouTube-compatible language tag with a registered two- or three-letter primary code and optional script/region (for example pt-BR, es-419, zh-Hans, en-orig). Must exactly match a subtitle track the video has; YouTube auto-translation is not available. A track `id` from /subtitles/tracks (for example en.uYU-mmqFLq8) requests that exact track. Use `*` to accept any language, preferring the video's spoken language." },
       { name: "fallback_languages", flag: "fallback-languages", in: "query", kind: "string", list: true, required: false, positional: false, description: "Languages to try, in order, if the requested language is unavailable. Use `*` to accept any language, defaulting to the video's spoken language." },
       { name: "subtitle_format", flag: "subtitle-format", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["srt", "vtt", "json3", "ttml", "txt"], default: "srt", description: "Subtitle document format: srt (default), vtt, json3, ttml, or txt (plain text extracted from the srt, one line per cue)." },
       { name: "source", flag: "source", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["any", "manual", "auto"], default: "any", description: "Caption track to return: manual (human-authored) or auto (machine-generated). Defaults to any, which prefers manual and falls back to auto." },

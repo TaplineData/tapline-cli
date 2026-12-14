@@ -396,18 +396,6 @@ export const COMMANDS: CommandSpec[] = [
     ],
   },
   {
-    name: "token-ai-narrative",
-    method: "token_ai_narrative",
-    summary: "Returns a generated plain-language summary of the token in English and both Chinese scripts.",
-    credits: 2,
-    route: "GET /v1/gmgn/{chain}/token/{token_address}/ai-narrative",
-    hasBody: false,
-    params: [
-      { name: "chain", flag: "chain", in: "path", kind: "string", list: false, required: true, positional: true, choices: ["sol", "eth", "bsc", "base", "tron", "monad", "megaeth", "hyperevm", "robinhood", "arbitrum", "arc", "stable", "xlayer", "avalanche", "elysium"] },
-      { name: "token_address", flag: "token-address", in: "path", kind: "string", list: false, required: true, positional: true },
-    ],
-  },
-  {
     name: "token-bundler-stat",
     method: "token_bundler_stat",
     summary: "Bundler activity on the token: wallet count, swap count, hold and swap ratios, and quote volume.",

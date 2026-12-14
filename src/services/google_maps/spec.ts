@@ -92,13 +92,13 @@ export const COMMANDS: CommandSpec[] = [
   {
     name: "list-reviews",
     method: "list_reviews",
-    summary: "List a place's reviews.",
+    summary: "List a place's reviews by its feature id or Google place id.",
     credits: 3,
     route: "GET /v1/google-maps/places/{feature_id}/reviews",
     hasBody: false,
     pagination: { flag: "cursor", nextPath: "pagination.next_cursor" },
     params: [
-      { name: "feature_id", flag: "feature-id", in: "path", kind: "string", list: false, required: true, positional: true, description: "Google Maps feature id, `0x\u2026:0x\u2026`." },
+      { name: "feature_id", flag: "feature-id", in: "path", kind: "string", list: false, required: true, positional: true, description: "Google Maps feature id, `0x\u2026:0x\u2026`, or Google place id, `ChIJ\u2026`; address and coordinate place ids (`Ei\u2026`, `GhIJ\u2026`) answer not_found." },
       { name: "sort", flag: "sort", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["most_relevant", "newest", "highest_rating", "lowest_rating"], default: "most_relevant", description: "Review order." },
       { name: "limit", flag: "limit", in: "query", kind: "integer", list: false, required: false, positional: false, default: "20", description: "Reviews per page." },
       { name: "cursor", flag: "cursor", in: "query", kind: "string", list: false, required: false, positional: false, default: "\"\"", description: "`pagination.next_cursor` from the previous page; empty for the first." },

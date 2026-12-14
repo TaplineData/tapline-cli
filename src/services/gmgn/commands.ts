@@ -180,11 +180,6 @@ const RUNNERS: Record<string, Command['run']> = {
       timeframe: params.timeframe as gmgn.TimeWindow | undefined,
       platforms: params.platforms as (string[] | null) | undefined,
     }),
-  "token-ai-narrative": (client, { params }) =>
-    client.gmgn.tokenAiNarrative({
-      chain: params.chain as gmgn.Chain,
-      token_address: params.token_address as string,
-    }),
   "token-bundler-stat": (client, { params }) =>
     client.gmgn.tokenBundlerStat({
       chain: params.chain as gmgn.Chain,

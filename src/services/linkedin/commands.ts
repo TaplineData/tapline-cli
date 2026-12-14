@@ -68,6 +68,13 @@ const RUNNERS: Record<string, Command['run']> = {
       company_ids: params.company_ids as (string | null) | undefined,
       easy_apply: params.easy_apply as boolean | undefined,
     }),
+  "search-linkedin-company-employees": (client, { params }) =>
+    client.linkedin.searchLinkedinCompanyEmployees({
+      country: params.country as linkedin.LinkedinPeopleSearchCountry | undefined,
+      cursor: params.cursor as string | undefined,
+      url: params.url as string,
+      seniority: params.seniority as (string | null) | undefined,
+    }),
   "search-linkedin-people": (client, { params }) =>
     client.linkedin.searchLinkedinPeople({
       query: params.query as string,

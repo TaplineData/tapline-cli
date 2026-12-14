@@ -27,6 +27,7 @@ const RUNNERS: Record<string, Command['run']> = {
     client.facebookAdLibrary.getAdvertiser({
       page_id: params.page_id as string,
       country: params.country as string | undefined,
+      cursor: params.cursor as string | undefined,
     }),
   "advertiser-audience": (client, { params }) =>
     client.facebookAdLibrary.getAdvertiserAudience({
