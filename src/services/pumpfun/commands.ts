@@ -50,7 +50,7 @@ const RUNNERS: Record<string, Command['run']> = {
       cursor: params.cursor as (string | null) | undefined,
       q: params.q as (string | null) | undefined,
       creator_address: params.creator_address as (string | null) | undefined,
-      reward_mints: params.reward_mints as (string[] | null) | undefined,
+      reward_mints: params.reward_mints as (pumpfun.SolanaAddress[] | null) | undefined,
       reward_total_usd_gte: params.reward_total_usd_gte as (number | null) | undefined,
       reward_total_usd_lte: params.reward_total_usd_lte as (number | null) | undefined,
       expires_at_gte: params.expires_at_gte as (string | null) | undefined,
@@ -161,7 +161,7 @@ const RUNNERS: Record<string, Command['run']> = {
       min_usd: params.min_usd as (number | null) | undefined,
       pool: params.pool as (string | null) | undefined,
       venue: params.venue as pumpfun.TradeVenue | undefined,
-      wallets: params.wallets as (string[] | null) | undefined,
+      wallets: params.wallets as (pumpfun.SolanaOrEvmAddress[] | null) | undefined,
     }),
   "clip-counts": (client, { params }) =>
     client.pumpfun.clipCounts({
@@ -239,7 +239,7 @@ const RUNNERS: Record<string, Command['run']> = {
     }),
   "coins-batch": (client, { body }) =>
     client.pumpfun.coinsBatch({
-      mints: body.mints as string[],
+      mints: body.mints as pumpfun.SolanaOrEvmAddress[],
       include_nsfw: body.include_nsfw as boolean | undefined,
       chain: body.chain as (pumpfun.MultichainTokenChain | null) | undefined,
     }),
@@ -413,7 +413,7 @@ const RUNNERS: Record<string, Command['run']> = {
     }),
   "market-activity-batch": (client, { body }) =>
     client.pumpfun.marketActivityBatch({
-      mints: body.mints as string[],
+      mints: body.mints as pumpfun.SolanaOrEvmAddress[],
       intervals: body.intervals as (pumpfun.MarketActivityInterval[] | null) | undefined,
       metrics: body.metrics as (pumpfun.MarketActivityMetric[] | null) | undefined,
     }),
@@ -520,7 +520,7 @@ const RUNNERS: Record<string, Command['run']> = {
     }),
   "perps-news": (client, { params }) =>
     client.pumpfun.perpsNews({
-      coins: params.coins as string[],
+      coins: params.coins as pumpfun.PerpNewsCoin[],
       since: params.since as (string | null) | undefined,
       limit: params.limit as number | undefined,
       min_impact: params.min_impact as number | undefined,
@@ -885,7 +885,7 @@ const RUNNERS: Record<string, Command['run']> = {
     }),
   "wallet-balances-batch": (client, { body }) =>
     client.pumpfun.walletBalancesBatch({
-      wallets: body.wallets as string[],
+      wallets: body.wallets as pumpfun.SolanaAddress[],
       funding: body.funding as boolean | undefined,
     }),
   "wallet-cards": (client, { params }) =>
@@ -894,13 +894,13 @@ const RUNNERS: Record<string, Command['run']> = {
     }),
   "wallet-overview": (client, { body }) =>
     client.pumpfun.walletOverview({
-      wallets: body.wallets as string[],
+      wallets: body.wallets as pumpfun.SolanaAddress[],
     }),
   "wallet-pnl-batch": (client, { params, body }) =>
     client.pumpfun.walletPnlBatch({
       address: params.address as string,
     }, {
-      mints: body.mints as string[],
+      mints: body.mints as pumpfun.SolanaAddress[],
     }),
   "wallet-replay": (client, { params }) =>
     client.pumpfun.walletReplay({

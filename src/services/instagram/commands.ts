@@ -57,7 +57,7 @@ const RUNNERS: Record<string, Command['run']> = {
   "search-instagram-posts": (client, { params }) =>
     client.instagram.searchInstagramPosts({
       query: params.query as string,
-      type: params.type as instagram.InstagramPostSearchType | undefined,
+      type: params.type as instagram.InstagramPostTypeFilter | undefined,
       country: params.country as instagram.InstagramUserSearchCountry | undefined,
       cursor: params.cursor as string | undefined,
     }),
