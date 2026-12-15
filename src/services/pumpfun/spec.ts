@@ -1091,16 +1091,6 @@ export const COMMANDS: CommandSpec[] = [
     ],
   },
   {
-    name: "pack-machines",
-    method: "pack_machines",
-    summary: "Cards left per rarity tier in each Collector Crypt pack machine.",
-    credits: 2,
-    route: "GET /v1/pumpfun/packs/machines",
-    hasBody: false,
-    params: [
-    ],
-  },
-  {
     name: "packs",
     method: "packs",
     summary: "Trading-card packs on sale across every pack provider.",
@@ -1232,19 +1222,6 @@ export const COMMANDS: CommandSpec[] = [
     params: [
       { name: "period", flag: "period", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["daily", "weekly"], default: "daily", description: "Ranking window." },
       { name: "limit", flag: "limit", in: "query", kind: "integer", list: false, required: false, positional: false, description: "Maximum positions to return." },
-    ],
-  },
-  {
-    name: "pool-stats",
-    method: "pool_stats",
-    summary: "Market and holder stats for one trading pool.",
-    credits: 1,
-    route: "GET /v1/pumpfun/chains/{chain}/pools/{pool}",
-    hasBody: false,
-    params: [
-      { name: "chain", flag: "chain", in: "path", kind: "string", list: false, required: true, positional: true, choices: ["solana", "base", "bsc", "ethereum", "monad", "robinhood", "hyperevm", "ink", "arc", "megaeth", "xlayer", "polygon", "arbitrum", "avalanche", "optimism", "sei", "tron", "elysium", "unichain"], description: "Chain the pool trades on." },
-      { name: "pool", flag: "pool", in: "path", kind: "string", list: false, required: true, positional: true, description: "Pool address: a base58 address on Solana; on an EVM chain a 0x pair address, or a 32-byte 0x pool id for Uniswap v4 pools." },
-      { name: "token_address", flag: "token-address", in: "query", kind: "string", list: false, required: false, positional: false, description: "Token the pool is read for. On Solana pump.fun then answers that token's main pool whatever `pool` says; EVM chains ignore it." },
     ],
   },
   {
@@ -1762,33 +1739,6 @@ export const COMMANDS: CommandSpec[] = [
     ],
   },
   {
-    name: "user-activity",
-    method: "user_activity",
-    summary: "An account's coin launches and creator-fee claims, newest first; `coins` names each row's `mint`. A launch not yet indexed has an empty `mint` and `amount` `0`, and an EVM wallet always answers an empty page.",
-    credits: 2,
-    route: "GET /v1/pumpfun/users/{address}/activity",
-    hasBody: false,
-    pagination: { flag: "cursor" },
-    params: [
-      { name: "address", flag: "address", in: "path", kind: "string", list: false, required: true, positional: true, description: "Wallet address (Solana or EVM) or pump.fun user id (UUID)." },
-      { name: "types", flag: "types", in: "query", kind: "string", list: true, required: true, positional: true, choices: ["create", "fee_claim"], description: "Row kinds to return. Repeat the parameter for both." },
-      { name: "limit", flag: "limit", in: "query", kind: "integer", list: false, required: false, positional: false, default: "20", description: "Maximum rows to return." },
-      { name: "cursor", flag: "cursor", in: "query", kind: "string", list: false, required: false, positional: false, description: "`nextCursor` from the previous page; omit for the first page." },
-    ],
-  },
-  {
-    name: "user-badges",
-    method: "user_badges",
-    summary: "The achievement badge ids each wallet or user id shows on its avatar. An empty list means the id has no badges or its badges could not be read, and is not charged.",
-    credits: 2,
-    perResults: 20,
-    route: "POST /v1/pumpfun/users/badges",
-    hasBody: true,
-    params: [
-      { name: "ids", flag: "ids", in: "body", kind: "string", list: true, required: true, positional: true, description: "Wallet addresses (Solana or EVM) or user ids, 1 to 100." },
-    ],
-  },
-  {
     name: "user-callout-replies",
     method: "user_callout_replies",
     summary: "Replies and quote posts a wallet has written, with the thread they belong to. Page with `before_id`, the last reply's id.",
@@ -1811,9 +1761,9 @@ export const COMMANDS: CommandSpec[] = [
     hasBody: false,
     params: [
       { name: "address", flag: "address", in: "path", kind: "string", list: false, required: true, positional: true, description: "Wallet address (Solana or EVM) or pump.fun user id (UUID)." },
-      { name: "limit", flag: "limit", in: "query", kind: "integer", list: false, required: false, positional: false, default: "100", description: "Maximum callouts to return. pump.fun serves 100 at most." },
+      { name: "limit", flag: "limit", in: "query", kind: "integer", list: false, required: false, positional: false, default: "100", description: "Maximum callouts to return. pump.fun pages in sizes 1, 4, 10, 20, 30 and 50, so other values round down." },
       { name: "sort_by", flag: "sort-by", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["TIMESTAMP", "MULTIPLE"], default: "TIMESTAMP", description: "Ranking column." },
-      { name: "sort_order", flag: "sort-order", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["ASC", "DESC"], default: "DESC", description: "Sort direction." },
+      { name: "sort_order", flag: "sort-order", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["ASC", "DESC"], default: "DESC", description: "Sort direction. pump.fun serves `DESC` only." },
       { name: "page_token", flag: "page-token", in: "query", kind: "string", list: false, required: false, positional: false, description: "`nextPageToken` from the previous page." },
       { name: "window", flag: "window", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["daily", "weekly", "monthly", "alltime"], description: "Only callouts from this rolling window. Omit for all time." },
     ],

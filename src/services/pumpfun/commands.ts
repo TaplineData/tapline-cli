@@ -484,8 +484,6 @@ const RUNNERS: Record<string, Command['run']> = {
       min_market_cap_usd: params.min_market_cap_usd as (number | null) | undefined,
       max_market_cap_usd: params.max_market_cap_usd as (number | null) | undefined,
     }),
-  "pack-machines": (client) =>
-    client.pumpfun.packMachines(),
   packs: (client, { params }) =>
     client.pumpfun.packs({
       category: params.category as (pumpfun.CardCategory | null) | undefined,
@@ -543,12 +541,6 @@ const RUNNERS: Record<string, Command['run']> = {
     client.pumpfun.pnlLeaderboardPositions({
       period: params.period as pumpfun.PositionsPeriod | undefined,
       limit: params.limit as (number | null) | undefined,
-    }),
-  "pool-stats": (client, { params }) =>
-    client.pumpfun.poolStats({
-      chain: params.chain as pumpfun.MultichainTokenChain,
-      pool: params.pool as string,
-      token_address: params.token_address as (string | null) | undefined,
     }),
   "portfolio-summary": (client, { params }) =>
     client.pumpfun.portfolioSummary({
@@ -789,17 +781,6 @@ const RUNNERS: Record<string, Command['run']> = {
   "user-achievements": (client, { params }) =>
     client.pumpfun.userAchievements({
       address: params.address as string,
-    }),
-  "user-activity": (client, { params }) =>
-    client.pumpfun.userActivity({
-      address: params.address as string,
-      types: params.types as pumpfun.ActivityType[],
-      limit: params.limit as number | undefined,
-      cursor: params.cursor as (string | null) | undefined,
-    }),
-  "user-badges": (client, { body }) =>
-    client.pumpfun.userBadges({
-      ids: body.ids as string[],
     }),
   "user-callout-replies": (client, { params }) =>
     client.pumpfun.userCalloutReplies({

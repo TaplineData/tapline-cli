@@ -130,7 +130,7 @@ export const COMMANDS: CommandSpec[] = [
       { name: "query", flag: "query", in: "query", kind: "string", list: false, required: true, positional: true, description: "Words to find in public Instagram reel and post captions, such as a topic and a city. Quotes and `-term` work." },
       { name: "type", flag: "type", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["reel", "post", "all"], default: "all", description: "`reel` for /reel/ links, `post` for /p/ links, `all` for both." },
       { name: "country", flag: "country", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["ar", "at", "au", "be", "br", "ca", "ch", "cl", "cn", "de", "dk", "es", "fi", "fr", "gb", "gr", "hk", "id", "in", "it", "jp", "kr", "mx", "my", "nl", "no", "nz", "ph", "pl", "pt", "ru", "sa", "se", "sg", "tr", "tw", "us", "za"], default: "us", description: "Country to search from, any letter case." },
-      { name: "cursor", flag: "cursor", in: "query", kind: "string", list: false, required: false, positional: false, default: "\"\"", description: "`pagination.next_cursor` from the previous page; empty for the first. Send it with the same query, country and type." },
+      { name: "cursor", flag: "cursor", in: "query", kind: "string", list: false, required: false, positional: false, default: "\"\"", description: "`pagination.next_cursor` from the previous page; empty for the first. Send it with the same query, type and country." },
     ],
   },
   {
@@ -144,7 +144,7 @@ export const COMMANDS: CommandSpec[] = [
     params: [
       { name: "query", flag: "query", in: "query", kind: "string", list: false, required: true, positional: true, description: "Words to find in public Instagram accounts' names, handles and bios, such as a niche and a city. Quotes and `-term` work." },
       { name: "country", flag: "country", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["ar", "at", "au", "be", "br", "ca", "ch", "cl", "cn", "de", "dk", "es", "fi", "fr", "gb", "gr", "hk", "id", "in", "it", "jp", "kr", "mx", "my", "nl", "no", "nz", "ph", "pl", "pt", "ru", "sa", "se", "sg", "tr", "tw", "us", "za"], default: "us", description: "Country to search from, any letter case." },
-      { name: "cursor", flag: "cursor", in: "query", kind: "string", list: false, required: false, positional: false, default: "\"\"", description: "`pagination.next_cursor` from the previous page; empty for the first. Send it with the same query, country and type." },
+      { name: "cursor", flag: "cursor", in: "query", kind: "string", list: false, required: false, positional: false, default: "\"\"", description: "`pagination.next_cursor` from the previous page; empty for the first. Send it with the same query and country." },
     ],
   },
   {

@@ -6,7 +6,7 @@ export const COMMANDS: CommandSpec[] = [
   {
     name: "answer",
     method: "answer",
-    summary: "Ask ChatGPT a question and get its answer with the sources it cites. A failed answer is not charged.",
+    summary: "Ask ChatGPT a question and get its answer with every source it cites or lists. A failed answer is not charged.",
     credits: 6,
     route: "GET /v1/chatgpt/answer",
     hasBody: false,

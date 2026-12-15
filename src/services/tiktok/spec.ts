@@ -89,7 +89,7 @@ export const COMMANDS: CommandSpec[] = [
   {
     name: "profile-videos",
     method: "get_profile_videos",
-    summary: "Returns up to 35 videos per page from a profile, newest or most popular first; send `max_cursor` for the next page.",
+    summary: "Returns up to 35 videos per page from a profile, named by handle, user ID or secUid, newest or most popular first; send `max_cursor` for the next page.",
     credits: 1,
     route: "GET /v1/tiktok/profile/videos",
     hasBody: false,
@@ -101,6 +101,7 @@ export const COMMANDS: CommandSpec[] = [
       { name: "trim", flag: "trim", in: "query", kind: "boolean", list: false, required: false, positional: false, description: "Retained for compatibility. Both values return the same complete cleaned response." },
       { name: "handle", flag: "handle", in: "query", kind: "string", list: false, required: false, positional: false, description: "The TikTok handle, with or without a leading @. Send `handle` or `user_id`, not both." },
       { name: "user_id", flag: "user-id", in: "query", kind: "string", list: false, required: false, positional: false, description: "The numeric TikTok user id (`user.id` from `/v1/tiktok/profile`). Send `handle` or `user_id`, not both." },
+      { name: "sec_uid", flag: "sec-uid", in: "query", kind: "string", list: false, required: false, positional: false, description: "The TikTok secUid (`user.sec_uid` from `/v1/tiktok/profile`), instead of `handle` or `user_id`; it skips the profile lookup, so a private account answers an empty page instead of a 403." },
     ],
   },
   {
