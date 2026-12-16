@@ -308,7 +308,7 @@ export const COMMANDS: CommandSpec[] = [
       { name: "city", flag: "city", in: "query", kind: "string", list: false, required: true, positional: true, description: "City." },
       { name: "state", flag: "state", in: "query", kind: "string", list: false, required: true, positional: true, description: "Two-letter state code." },
       { name: "zip", flag: "zip", in: "query", kind: "string", list: false, required: true, positional: true, description: "Five-digit ZIP code." },
-      { name: "unit", flag: "unit", in: "query", kind: "string", list: false, required: false, positional: false, description: "Unit or apartment number." },
+      { name: "unit", flag: "unit", in: "query", kind: "string", list: false, required: false, positional: false, description: "Unit or apartment number, such as `10D`." },
       { name: "bedrooms", flag: "bedrooms", in: "query", kind: "string", list: true, required: false, positional: false, choices: ["0", "1", "2", "3", "4plus"], description: "Compare only with rentals that have these bedroom counts; `0` is a studio. Repeat the parameter for several." },
       { name: "property_types", flag: "property-types", in: "query", kind: "string", list: true, required: false, positional: false, choices: ["house", "apartment", "condo", "townhouse"], description: "Only these rental types; repeat the parameter for several (`property_types=apartment&property_types=condo`). All types when omitted." },
       { name: "distance_miles", flag: "distance-miles", in: "query", kind: "number", list: false, required: false, positional: false, description: "Compare only with rentals within this many miles; Zillow picks the radius when omitted." },
