@@ -8,11 +8,20 @@ import { COMMANDS } from './spec.js';
 const RUNNERS: Record<string, Command['run']> = {
   agent: (client, { params }) =>
     client.zillow.getAgent({
-      username: params.username as string,
+      screen_name: params.screen_name as string,
     }),
   building: (client, { params }) =>
     client.zillow.getBuilding({
       lot_id: params.lot_id as number,
+    }),
+  "estimate-home-value-at-point": (client, { params }) =>
+    client.zillow.estimateHomeValueAtPoint({
+      latitude: params.latitude as number,
+      longitude: params.longitude as number,
+    }),
+  "find-buildings-by-address": (client, { params }) =>
+    client.zillow.findBuildingsByAddress({
+      address: params.address as string,
     }),
   "home-value-history": (client, { params }) =>
     client.zillow.getHomeValueHistory({
@@ -48,6 +57,13 @@ const RUNNERS: Record<string, Command['run']> = {
     client.zillow.listComparables({
       zpid: params.zpid as number,
     }),
+  "list-feed-homes": (client, { params }) =>
+    client.zillow.listFeedHomes({
+      status: params.status as zillow.ZillowFeedStatus,
+      since: params.since as (string | null) | undefined,
+      limit: params.limit as number | undefined,
+      cursor: params.cursor as string | undefined,
+    }),
   "list-lender-reviews": (client, { params }) =>
     client.zillow.listLenderReviews({
       lender_id: params.lender_id as string,
@@ -70,6 +86,10 @@ const RUNNERS: Record<string, Command['run']> = {
     client.zillow.listNearbyHomes({
       zpid: params.zpid as number,
       limit: params.limit as number | undefined,
+    }),
+  "list-properties-by-zpids": (client, { body }) =>
+    client.zillow.listPropertiesByZpids({
+      zpids: body.zpids as number[],
     }),
   "list-similar-buildings": (client, { params }) =>
     client.zillow.listSimilarBuildings({
@@ -133,6 +153,10 @@ const RUNNERS: Record<string, Command['run']> = {
   "property-scores": (client, { params }) =>
     client.zillow.getPropertyScores({
       zpid: params.zpid as number,
+    }),
+  "region-boundary": (client, { params }) =>
+    client.zillow.getRegionBoundary({
+      region_id: params.region_id as number,
     }),
   "rent-estimate": (client, { params }) =>
     client.zillow.getRentEstimate({
@@ -269,6 +293,7 @@ const RUNNERS: Record<string, Command['run']> = {
   "search-homes-by-mls": (client, { params }) =>
     client.zillow.searchHomesByMls({
       mls_id: params.mls_id as string,
+      cursor: params.cursor as string | undefined,
       status: params.status as zillow.ZillowListingStatus | undefined,
       home_types: params.home_types as (zillow.ZillowHomeType[] | null) | undefined,
     }),
@@ -434,6 +459,7 @@ const RUNNERS: Record<string, Command['run']> = {
       hide_no_move_in_date: params.hide_no_move_in_date as boolean | undefined,
       rental_space: params.rental_space as (zillow.ZillowRentalSpace | null) | undefined,
       for_rent_by_owner: params.for_rent_by_owner as boolean | undefined,
+      limit: params.limit as number | undefined,
     }),
   "search-lenders": (client, { params }) =>
     client.zillow.searchLenders({
