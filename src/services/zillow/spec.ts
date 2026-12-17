@@ -224,7 +224,7 @@ export const COMMANDS: CommandSpec[] = [
     name: "match-addresses",
     method: "match_addresses",
     summary: "Resolves up to 50 addresses to zpids, one match per address in input order.",
-    credits: 1,
+    credits: 2,
     perResults: 1,
     route: "POST /v2/zillow/locations/batch",
     hasBody: true,
