@@ -42,12 +42,17 @@ function bind(command: CommandSpec, argv: string[]): Input {
   return bindInput(command, parseArgv(argv, [...commandOptions(command), ...GLOBAL_OPTIONS], usage), usage);
 }
 
-/** The captured call as flags only, and again with as many values positional as the slots allow. */
-function argvVariants(command: CommandSpec, given: Map<string, unknown>): string[][] {
-  const flagsOnly = [...given].flatMap(([name, value]) => {
+/** The captured call as command-line flags. */
+export function buildFlagArgv(command: CommandSpec, given: Map<string, unknown>): string[] {
+  return [...given].flatMap(([name, value]) => {
     const param = command.params.find((candidate) => candidate.name === name)!;
     return flagsFor(param, value);
   });
+}
+
+/** The captured call as flags only, and again with as many values positional as the slots allow. */
+function argvVariants(command: CommandSpec, given: Map<string, unknown>): string[][] {
+  const flagsOnly = buildFlagArgv(command, given);
 
   const slots = command.params.filter((param) => param.positional);
   const usable: ParamSpec[] = [];
@@ -65,7 +70,7 @@ function argvVariants(command: CommandSpec, given: Map<string, unknown>): string
 }
 
 /** Whether a captured value breaks a constraint the spec declares, e.g. an unknown enum member. */
-function breaksAConstraint(command: CommandSpec, given: Map<string, unknown>): boolean {
+export function breaksAConstraint(command: CommandSpec, given: Map<string, unknown>): boolean {
   return [...given].some(([name, value]) => {
     const param = command.params.find((candidate) => candidate.name === name);
     if (!param?.choices) return false;
