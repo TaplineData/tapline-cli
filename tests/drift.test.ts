@@ -96,7 +96,7 @@ describe('a drifted response', () => {
 
   for (const service of SERVICES) {
     for (const command of service.commands) {
-      const stem = join(FIXTURES, service.name, `${command.method}.default`);
+      const stem = join(FIXTURES, service.specName, `${command.method}.default`);
       if (!existsSync(`${stem}.request.json`)) continue;
       const request = JSON.parse(readFileSync(`${stem}.request.json`, 'utf8')) as {
         params?: Record<string, unknown> | null;

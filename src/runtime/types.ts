@@ -59,5 +59,7 @@ export interface Command extends CommandSpec {
 
 export interface Service {
   name: string;
+  /** The service's name in the API spec: its folder under `spec/` and `fixtures/` (`zillow_v2` for `zillow-v2`). */
+  specName: string;
   commands: Command[];
 }

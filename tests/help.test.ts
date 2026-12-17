@@ -67,6 +67,7 @@ test('a flat command keeps its per-request price', () => {
 test('the service list shows each command\'s price', () => {
   const help = serviceHelp({
     name: 'google-maps',
+    specName: 'google_maps',
     commands: [SEARCH, PLACE].map((command) => ({ ...command, run: async () => null })),
   });
 
