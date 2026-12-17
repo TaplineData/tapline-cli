@@ -15,6 +15,7 @@ import { COMMAND_LIST as pumpfunCommands } from './services/pumpfun/commands.js'
 import { COMMAND_LIST as tiktokCommands } from './services/tiktok/commands.js';
 import { COMMAND_LIST as birdeyeCommands } from './services/birdeye/commands.js';
 import { COMMAND_LIST as zillowCommands } from './services/zillow/commands.js';
+import { COMMAND_LIST as zillowV2Commands } from './services/zillow_v2/commands.js';
 import { COMMAND_LIST as linkedinCommands } from './services/linkedin/commands.js';
 import { COMMAND_LIST as imovelwebCommands } from './services/imovelweb/commands.js';
 import { COMMAND_LIST as expediaCommands } from './services/expedia/commands.js';
@@ -45,6 +46,7 @@ export const SERVICES: Service[] = [
   { name: 'tiktok', commands: tiktokCommands },
   { name: 'birdeye', commands: birdeyeCommands },
   { name: 'zillow', commands: zillowCommands },
+  { name: 'zillow-v2', commands: zillowV2Commands },
   { name: 'linkedin', commands: linkedinCommands },
   { name: 'imovelweb', commands: imovelwebCommands },
   { name: 'expedia', commands: expediaCommands },

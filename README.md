@@ -1,6 +1,6 @@
 # @tapline/cli
 
-`tapline` puts Tapline's YouTube, Airbnb, GMGN, GeckoTerminal, GoPlus Security, Pons Family, Twitter (X), Pinterest, Pinterest v2, Instagram, Pump.fun, TikTok, Birdeye, LinkedIn, imovelweb, Zillow, Expedia, Brave Search, Bing, Indeed, Facebook Ad Library, Facebook Marketplace, Facebook, Google Maps, DuckDuckGo, Gemini, and ChatGPT APIs on your command line.
+`tapline` puts Tapline's YouTube, Airbnb, GMGN, GeckoTerminal, GoPlus Security, Pons Family, Twitter (X), Pinterest, Pinterest v2, Instagram, Pump.fun, TikTok, Birdeye, LinkedIn, imovelweb, Zillow, Zillow v2, Expedia, Brave Search, Bing, Indeed, Facebook Ad Library, Facebook Marketplace, Facebook, Google Maps, DuckDuckGo, Gemini, and ChatGPT APIs on your command line.
 Every endpoint the [TypeScript client](https://www.npmjs.com/package/@tapline/client) exposes is a
 command, generated from the same API spec, so the two never drift apart.
 
@@ -56,12 +56,12 @@ tapline linkedin profile https://www.linkedin.com/in/williamhgates/
 tapline linkedin search-jobs --keywords "data engineer" --location "New York, United States" --posted-within past_week
 tapline imovelweb list-locations pinheiros
 tapline imovelweb list-listings --operation rent --location-id V1-Z-52 --min-bedrooms 2
-tapline zillow search-homes --location "Austin, TX" --status sold
-tapline zillow property-records 15067360
-tapline zillow property-by-address "1901 48th Ave, San Francisco, CA 94116"
-tapline zillow search-homes-by-polygon "30.30 -97.78, 30.30 -97.70, 30.25 -97.74" --status for_rent
-tapline zillow search-agents --location "Austin, TX"
-tapline zillow mortgage-rates --state TX --days 30 --aggregation daily
+tapline zillow-v2 search-homes --location "Austin, TX" --status sold
+tapline zillow-v2 property-records 15067360
+tapline zillow-v2 property-by-address "1901 48th Ave, San Francisco, CA 94116"
+tapline zillow-v2 search-homes-by-polygon "30.30 -97.78, 30.30 -97.70, 30.25 -97.74" --status for_rent
+tapline zillow-v2 search-agents --location "Austin, TX"
+tapline zillow-v2 mortgage-rates --state TX --days 30 --aggregation daily
 tapline expedia search-locations "new york"
 tapline expedia search-hotels 2621 --check-in 2026-12-14 --check-out 2026-12-16 --sort price_low_to_high
 tapline expedia list-hotel-rooms 19681371 --check-in 2026-12-14 --check-out 2026-12-16 --adults 2
