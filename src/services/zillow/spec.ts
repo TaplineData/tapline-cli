@@ -8,10 +8,10 @@ export const COMMANDS: CommandSpec[] = [
     method: "get_agent",
     summary: "Returns a real estate agent's profile by screen name.",
     credits: 2,
-    route: "GET /v1/zillow/agents/{screen_name}",
+    route: "GET /v2/zillow/agents/{screen_name}",
     hasBody: false,
     params: [
-      { name: "screen_name", flag: "screen-name", in: "path", kind: "string", list: false, required: true, positional: true, description: "The agent's Zillow screen name: `screenName` on a `/v1/zillow/agents` result, or the end of a `zillow.com/profile/...` link. URL-encode spaces (`Matt%20Delhougne`)." },
+      { name: "screen_name", flag: "screen-name", in: "path", kind: "string", list: false, required: true, positional: true, description: "The agent's Zillow screen name: `screen_name` on a `/v2/zillow/agents` result, or the end of a `zillow.com/profile/...` link. URL-encode spaces (`Matt%20Delhougne`)." },
     ],
   },
   {
@@ -19,10 +19,10 @@ export const COMMANDS: CommandSpec[] = [
     method: "get_building",
     summary: "Returns one apartment building or community by its lot id.",
     credits: 2,
-    route: "GET /v1/zillow/buildings/{lot_id}",
+    route: "GET /v2/zillow/buildings/{lot_id}",
     hasBody: false,
     params: [
-      { name: "lot_id", flag: "lot-id", in: "path", kind: "integer", list: false, required: true, positional: true, description: "Zillow building lot id: a building's `lotId`." },
+      { name: "lot_id", flag: "lot-id", in: "path", kind: "integer", list: false, required: true, positional: true, description: "Zillow building lot id: `lotId` of a search item or `lot_id` of a building." },
     ],
   },
   {
@@ -30,7 +30,7 @@ export const COMMANDS: CommandSpec[] = [
     method: "estimate_home_value_at_point",
     summary: "Returns the value and rent estimates of the home nearest a point, with its distance and the other homes within 55 m. The nearest home is often a neighbour of the one meant: check `distance_m` and `candidates`.",
     credits: 3,
-    route: "GET /v1/zillow/estimate",
+    route: "GET /v2/zillow/estimate",
     hasBody: false,
     params: [
       { name: "latitude", flag: "latitude", in: "query", kind: "number", list: false, required: true, positional: true, description: "The point's latitude." },
@@ -42,7 +42,7 @@ export const COMMANDS: CommandSpec[] = [
     method: "find_buildings_by_address",
     summary: "Finds the apartment buildings and communities at an address, with the lot id the building route takes. Most condo buildings have no lot id.",
     credits: 2,
-    route: "GET /v1/zillow/buildings/by-address",
+    route: "GET /v2/zillow/buildings/by-address",
     hasBody: false,
     params: [
       { name: "address", flag: "address", in: "query", kind: "string", list: false, required: true, positional: true, description: "An apartment building's or community's full US address." },
@@ -53,12 +53,12 @@ export const COMMANDS: CommandSpec[] = [
     method: "get_home_value_history",
     summary: "Returns a region's monthly home value index history for all homes, single-family homes or condos.",
     credits: 3,
-    route: "GET /v1/zillow/markets/home-values/history",
+    route: "GET /v2/zillow/markets/home-values/history",
     hasBody: false,
     params: [
       { name: "home_type", flag: "home-type", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["all_homes", "single_family", "condo"], default: "all_homes", description: "Which homes the index covers." },
       { name: "location", flag: "location", in: "query", kind: "string", list: false, required: false, positional: false, description: "A state, county, city, ZIP code, neighborhood or borough, as you would type it into Zillow. Zillow's first matching region is used. Send this or `region_id`." },
-      { name: "region_id", flag: "region-id", in: "query", kind: "integer", list: false, required: false, positional: false, description: "Zillow region id, the `metaData.regionId` of a `/v1/zillow/locations` region suggestion; `102001` is the United States. Send this or `location`." },
+      { name: "region_id", flag: "region-id", in: "query", kind: "integer", list: false, required: false, positional: false, description: "Zillow region id: `region_id` of a `/v2/zillow/locations` region suggestion or `region.id` of a market answer; `102001` is the United States. Send this or `location`." },
     ],
   },
   {
@@ -66,11 +66,11 @@ export const COMMANDS: CommandSpec[] = [
     method: "get_home_values",
     summary: "Returns a region's home value index, rent index and housing market stats.",
     credits: 3,
-    route: "GET /v1/zillow/markets/home-values",
+    route: "GET /v2/zillow/markets/home-values",
     hasBody: false,
     params: [
       { name: "location", flag: "location", in: "query", kind: "string", list: false, required: false, positional: false, description: "A state, county, city, ZIP code, neighborhood or borough, as you would type it into Zillow. Zillow's first matching region is used. Send this or `region_id`." },
-      { name: "region_id", flag: "region-id", in: "query", kind: "integer", list: false, required: false, positional: false, description: "Zillow region id, the `metaData.regionId` of a `/v1/zillow/locations` region suggestion; `102001` is the United States. Send this or `location`." },
+      { name: "region_id", flag: "region-id", in: "query", kind: "integer", list: false, required: false, positional: false, description: "Zillow region id: `region_id` of a `/v2/zillow/locations` region suggestion or `region.id` of a market answer; `102001` is the United States. Send this or `location`." },
     ],
   },
   {
@@ -78,10 +78,10 @@ export const COMMANDS: CommandSpec[] = [
     method: "get_lender",
     summary: "Returns a mortgage lender's profile by screen name.",
     credits: 3,
-    route: "GET /v1/zillow/lenders/{screen_name}",
+    route: "GET /v2/zillow/lenders/{screen_name}",
     hasBody: false,
     params: [
-      { name: "screen_name", flag: "screen-name", in: "path", kind: "string", list: false, required: true, positional: true, description: "The lender's `screenName` from a `/v1/zillow/lenders` result." },
+      { name: "screen_name", flag: "screen-name", in: "path", kind: "string", list: false, required: true, positional: true, description: "The lender's `screen_name` from a `/v2/zillow/lenders` result." },
     ],
   },
   {
@@ -89,11 +89,11 @@ export const COMMANDS: CommandSpec[] = [
     method: "list_agent_listings",
     summary: "Lists an agent's homes for sale, for rent, or sold. An unknown `encoded_zuid` answers an empty `items` list.",
     credits: 2,
-    route: "GET /v1/zillow/agents/{encoded_zuid}/listings",
+    route: "GET /v2/zillow/agents/{encoded_zuid}/listings",
     hasBody: false,
     pagination: { flag: "cursor", nextPath: "pagination.next_cursor" },
     params: [
-      { name: "encoded_zuid", flag: "encoded-zuid", in: "path", kind: "string", list: false, required: true, positional: true, description: "The professional's `encodedZuid`, from a `/v1/zillow/agents` result or a profile's `displayUser`." },
+      { name: "encoded_zuid", flag: "encoded-zuid", in: "path", kind: "string", list: false, required: true, positional: true, description: "The professional's `id` from a `/v2/zillow/agents` result, a profile's `agent` or a home's `listing_agent`." },
       { name: "status", flag: "status", in: "query", kind: "string", list: false, required: true, positional: true, choices: ["for_sale", "for_rent", "sold"], description: "Which homes: `for_sale`, `for_rent` or `sold`." },
       { name: "cursor", flag: "cursor", in: "query", kind: "string", list: false, required: false, positional: false, default: "\"\"", description: "`pagination.next_cursor` from the previous page; empty for the first page. A cursor holds only a page number, so send it with the same filters and `limit`. `pagination.completion` is `exhausted` at the last page." },
       { name: "limit", flag: "limit", in: "query", kind: "integer", list: false, required: false, positional: false, default: "20", description: "Homes per page." },
@@ -104,11 +104,11 @@ export const COMMANDS: CommandSpec[] = [
     method: "list_agent_reviews",
     summary: "Lists the reviews of any real estate professional (agent, property manager, inspector, photographer and more) by `encoded_zuid`.",
     credits: 2,
-    route: "GET /v1/zillow/agents/{encoded_zuid}/reviews",
+    route: "GET /v2/zillow/agents/{encoded_zuid}/reviews",
     hasBody: false,
     pagination: { flag: "cursor", nextPath: "pagination.next_cursor" },
     params: [
-      { name: "encoded_zuid", flag: "encoded-zuid", in: "path", kind: "string", list: false, required: true, positional: true, description: "The professional's `encodedZuid`, from a `/v1/zillow/agents` result or a profile's `displayUser`." },
+      { name: "encoded_zuid", flag: "encoded-zuid", in: "path", kind: "string", list: false, required: true, positional: true, description: "The professional's `id` from a `/v2/zillow/agents` result, a profile's `agent` or a home's `listing_agent`." },
       { name: "cursor", flag: "cursor", in: "query", kind: "string", list: false, required: false, positional: false, default: "\"\"", description: "`pagination.next_cursor` from the previous page; empty for the first page. A cursor holds only a page number, so send it with the same filters and `limit`. `pagination.completion` is `exhausted` at the last page." },
       { name: "limit", flag: "limit", in: "query", kind: "integer", list: false, required: false, positional: false, default: "10", description: "Reviews per page." },
       { name: "sort", flag: "sort", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["newest", "rating_high_to_low", "rating_low_to_high"], default: "newest", description: "Order of the reviews." },
@@ -120,7 +120,7 @@ export const COMMANDS: CommandSpec[] = [
     method: "list_comparables",
     summary: "Returns comparable homes used for a property's value estimate, including price, beds, baths, area, lot, status, location, photo, and listing attribution.",
     credits: 2,
-    route: "GET /v1/zillow/properties/{zpid}/comparables",
+    route: "GET /v2/zillow/properties/{zpid}/comparables",
     hasBody: false,
     params: [
       { name: "zpid", flag: "zpid", in: "path", kind: "integer", list: false, required: true, positional: true, description: "Zillow property id: the digits before `_zpid` in a home's Zillow URL, or the `zpid` of a property, comparable or address suggestion. Search listings carry it as a string." },
@@ -131,7 +131,7 @@ export const COMMANDS: CommandSpec[] = [
     method: "list_feed_homes",
     summary: "Lists the homes that changed in one listing status since a time, newest first, from the site's status sitemap: up to 50,000 homes, rewritten once a day near 08:00 UTC.",
     credits: 2,
-    route: "GET /v1/zillow/feeds/{status}",
+    route: "GET /v2/zillow/feeds/{status}",
     hasBody: false,
     pagination: { flag: "cursor", nextPath: "pagination.next_cursor" },
     params: [
@@ -146,11 +146,11 @@ export const COMMANDS: CommandSpec[] = [
     method: "list_lender_reviews",
     summary: "Lists a mortgage lender's reviews, newest first.",
     credits: 3,
-    route: "GET /v1/zillow/lenders/{lender_id}/reviews",
+    route: "GET /v2/zillow/lenders/{lender_id}/reviews",
     hasBody: false,
     pagination: { flag: "cursor", nextPath: "pagination.next_cursor" },
     params: [
-      { name: "lender_id", flag: "lender-id", in: "path", kind: "string", list: false, required: true, positional: true, description: "The lender's `id` from `/v1/zillow/lenders` or `/v1/zillow/lenders/{screen_name}`." },
+      { name: "lender_id", flag: "lender-id", in: "path", kind: "string", list: false, required: true, positional: true, description: "The lender's `id` from `/v2/zillow/lenders` or `/v2/zillow/lenders/{screen_name}`." },
       { name: "cursor", flag: "cursor", in: "query", kind: "string", list: false, required: false, positional: false, default: "\"\"", description: "`pagination.next_cursor` from the previous page; empty for the first page. A cursor holds only a page number, so send it with the same filters and `limit`. `pagination.completion` is `exhausted` at the last page." },
       { name: "limit", flag: "limit", in: "query", kind: "integer", list: false, required: false, positional: false, default: "10", description: "Reviews per page." },
     ],
@@ -160,7 +160,7 @@ export const COMMANDS: CommandSpec[] = [
     method: "list_map_homes",
     summary: "Lists the off-market or listed homes drawn on a small map area.",
     credits: 3,
-    route: "GET /v1/zillow/map-homes",
+    route: "GET /v2/zillow/map-homes",
     hasBody: false,
     params: [
       { name: "status", flag: "status", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["off_market", "on_market"], default: "off_market", description: "`off_market` draws every home Zillow pins at street zoom: mostly unlisted homes (`homeStatus` `OTHER`), with the listed and recently sold ones among them. `on_market` draws only the homes for sale. Filter on `homeStatus` to keep one kind." },
@@ -179,7 +179,7 @@ export const COMMANDS: CommandSpec[] = [
     method: "list_nearby_homes",
     summary: "Lists the homes nearest to a property, of any status.",
     credits: 2,
-    route: "GET /v1/zillow/properties/{zpid}/nearby",
+    route: "GET /v2/zillow/properties/{zpid}/nearby",
     hasBody: false,
     params: [
       { name: "zpid", flag: "zpid", in: "path", kind: "integer", list: false, required: true, positional: true, description: "Zillow property id: the digits before `_zpid` in a home's Zillow URL, or the `zpid` of a property, comparable or address suggestion. Search listings carry it as a string." },
@@ -191,7 +191,7 @@ export const COMMANDS: CommandSpec[] = [
     method: "list_properties_by_zpids",
     summary: "Returns up to 25 homes by zpid in one call, in the order sent.",
     credits: 3,
-    route: "POST /v1/zillow/properties/batch",
+    route: "POST /v2/zillow/properties/batch",
     hasBody: true,
     params: [
       { name: "zpids", flag: "zpids", in: "body", kind: "integer", list: true, required: true, positional: false, commaSeparated: false, description: "Zillow property ids, as numbers or digit strings; at most 25." },
@@ -202,10 +202,10 @@ export const COMMANDS: CommandSpec[] = [
     method: "list_similar_buildings",
     summary: "Lists the rental buildings shown as similar to a building; empty for an unknown lot id.",
     credits: 2,
-    route: "GET /v1/zillow/buildings/{lot_id}/similar",
+    route: "GET /v2/zillow/buildings/{lot_id}/similar",
     hasBody: false,
     params: [
-      { name: "lot_id", flag: "lot-id", in: "path", kind: "integer", list: false, required: true, positional: true, description: "Zillow building lot id: a building's `lotId`." },
+      { name: "lot_id", flag: "lot-id", in: "path", kind: "integer", list: false, required: true, positional: true, description: "Zillow building lot id: `lotId` of a search item or `lot_id` of a building." },
     ],
   },
   {
@@ -213,7 +213,7 @@ export const COMMANDS: CommandSpec[] = [
     method: "list_similar_homes",
     summary: "Lists the homes for sale or for rent shown as similar to a property.",
     credits: 2,
-    route: "GET /v1/zillow/properties/{zpid}/similar",
+    route: "GET /v2/zillow/properties/{zpid}/similar",
     hasBody: false,
     params: [
       { name: "zpid", flag: "zpid", in: "path", kind: "integer", list: false, required: true, positional: true, description: "Zillow property id: the digits before `_zpid` in a home's Zillow URL, or the `zpid` of a property, comparable or address suggestion. Search listings carry it as a string." },
@@ -224,9 +224,9 @@ export const COMMANDS: CommandSpec[] = [
     name: "match-addresses",
     method: "match_addresses",
     summary: "Resolves up to 50 addresses to zpids, one match per address in input order.",
-    credits: 2,
+    credits: 1,
     perResults: 1,
-    route: "POST /v1/zillow/locations/batch",
+    route: "POST /v2/zillow/locations/batch",
     hasBody: true,
     params: [
       { name: "addresses", flag: "addresses", in: "body", kind: "string", list: true, required: true, positional: false, commaSeparated: false, description: "Full US addresses, units included; at most 50." },
@@ -237,7 +237,7 @@ export const COMMANDS: CommandSpec[] = [
     method: "get_mortgage_rates",
     summary: "Returns current mortgage rates, or their history, for one or more loan programs.",
     credits: 3,
-    route: "GET /v1/zillow/mortgage-rates",
+    route: "GET /v2/zillow/mortgage-rates",
     hasBody: false,
     params: [
       { name: "programs", flag: "programs", in: "query", kind: "string", list: true, required: false, positional: false, choices: ["fixed_30_year", "fixed_20_year", "fixed_15_year", "fixed_10_year", "arm_7", "arm_5"], description: "Loan programs to price, all in one call; repeat the parameter for several (`programs=fixed_30_year&programs=arm_5`). `fixed_30_year` when omitted." },
@@ -256,7 +256,7 @@ export const COMMANDS: CommandSpec[] = [
     method: "parse_search_prompt",
     summary: "Reads a plain-language home search into a place and `/search` filters.",
     credits: 3,
-    route: "GET /v1/zillow/search/parse-prompt",
+    route: "GET /v2/zillow/search/parse-prompt",
     hasBody: false,
     params: [
       { name: "prompt", flag: "prompt", in: "query", kind: "string", list: false, required: true, positional: true, description: "A home search in plain words." },
@@ -269,7 +269,7 @@ export const COMMANDS: CommandSpec[] = [
     method: "get_property",
     summary: "Returns one home by `zpid`.",
     credits: 3,
-    route: "GET /v1/zillow/properties/{zpid}",
+    route: "GET /v2/zillow/properties/{zpid}",
     hasBody: false,
     params: [
       { name: "zpid", flag: "zpid", in: "path", kind: "integer", list: false, required: true, positional: true, description: "Zillow property id: the digits before `_zpid` in a home's Zillow URL, or the `zpid` of a property, comparable or address suggestion. Search listings carry it as a string." },
@@ -278,9 +278,9 @@ export const COMMANDS: CommandSpec[] = [
   {
     name: "property-by-address",
     method: "get_property_by_address",
-    summary: "Returns one property by its street address, in the `/properties/{zpid}` shape, with parsed numbers and ISO 8601 times beside the number text and epoch milliseconds.",
+    summary: "Returns one property by its street address, in the `/properties/{zpid}` shape.",
     credits: 3,
-    route: "GET /v1/zillow/properties/by-address",
+    route: "GET /v2/zillow/properties/by-address",
     hasBody: false,
     params: [
       { name: "address", flag: "address", in: "query", kind: "string", list: false, required: true, positional: true, description: "A home's full US address, unit included." },
@@ -289,9 +289,9 @@ export const COMMANDS: CommandSpec[] = [
   {
     name: "property-by-url",
     method: "get_property_by_url",
-    summary: "Returns one property by its home page URL, in the `/properties/{zpid}` shape, with parsed numbers and ISO 8601 times beside the number text and epoch milliseconds.",
+    summary: "Returns one property by its home page URL, in the `/properties/{zpid}` shape.",
     credits: 3,
-    route: "GET /v1/zillow/properties/by-url",
+    route: "GET /v2/zillow/properties/by-url",
     hasBody: false,
     params: [
       { name: "url", flag: "url", in: "query", kind: "string", list: false, required: true, positional: true, description: "A Zillow home URL with the zpid in it." },
@@ -302,7 +302,7 @@ export const COMMANDS: CommandSpec[] = [
     method: "get_property_history",
     summary: "Returns a property's home estimate, rent estimate, value change, property tax, or assessed-value history as timestamped series. Select the series with `metric`.",
     credits: 2,
-    route: "GET /v1/zillow/properties/{zpid}/history",
+    route: "GET /v2/zillow/properties/{zpid}/history",
     hasBody: false,
     params: [
       { name: "zpid", flag: "zpid", in: "path", kind: "integer", list: false, required: true, positional: true, description: "Zillow property id: the digits before `_zpid` in a home's Zillow URL, or the `zpid` of a property, comparable or address suggestion. Search listings carry it as a string." },
@@ -315,7 +315,7 @@ export const COMMANDS: CommandSpec[] = [
     method: "get_property_payment",
     summary: "Returns the estimated monthly payment for a property, for an optional down payment and credit score.",
     credits: 2,
-    route: "GET /v1/zillow/properties/{zpid}/payment",
+    route: "GET /v2/zillow/properties/{zpid}/payment",
     hasBody: false,
     params: [
       { name: "zpid", flag: "zpid", in: "path", kind: "integer", list: false, required: true, positional: true, description: "Zillow property id: the digits before `_zpid` in a home's Zillow URL, or the `zpid` of a property, comparable or address suggestion. Search listings carry it as a string." },
@@ -328,7 +328,7 @@ export const COMMANDS: CommandSpec[] = [
     method: "get_property_records",
     summary: "Returns a home's full public record by `zpid`.",
     credits: 2,
-    route: "GET /v1/zillow/properties/{zpid}/records",
+    route: "GET /v2/zillow/properties/{zpid}/records",
     hasBody: false,
     params: [
       { name: "zpid", flag: "zpid", in: "path", kind: "integer", list: false, required: true, positional: true, description: "Zillow property id: the digits before `_zpid` in a home's Zillow URL, or the `zpid` of a property, comparable or address suggestion. Search listings carry it as a string." },
@@ -339,7 +339,7 @@ export const COMMANDS: CommandSpec[] = [
     method: "get_property_scores",
     summary: "Returns a property's Walk Score, Transit Score and Bike Score.",
     credits: 2,
-    route: "GET /v1/zillow/properties/{zpid}/scores",
+    route: "GET /v2/zillow/properties/{zpid}/scores",
     hasBody: false,
     params: [
       { name: "zpid", flag: "zpid", in: "path", kind: "integer", list: false, required: true, positional: true, description: "Zillow property id: the digits before `_zpid` in a home's Zillow URL, or the `zpid` of a property, comparable or address suggestion. Search listings carry it as a string." },
@@ -350,10 +350,10 @@ export const COMMANDS: CommandSpec[] = [
     method: "get_region_boundary",
     summary: "Returns a state's, county's, city's, ZIP code's or neighborhood's boundary as a GeoJSON MultiPolygon, read from the site's map tiles.",
     credits: 3,
-    route: "GET /v1/zillow/boundaries/{region_id}",
+    route: "GET /v2/zillow/boundaries/{region_id}",
     hasBody: false,
     params: [
-      { name: "region_id", flag: "region-id", in: "path", kind: "integer", list: false, required: true, positional: true, description: "Zillow region id of a state, county, city, ZIP code, neighborhood or borough: the `metaData.regionId` of a `/v1/zillow/locations` region suggestion." },
+      { name: "region_id", flag: "region-id", in: "path", kind: "integer", list: false, required: true, positional: true, description: "Zillow region id of a state, county, city, ZIP code, neighborhood or borough: the `region_id` of a `/v2/zillow/locations` region suggestion." },
     ],
   },
   {
@@ -361,7 +361,7 @@ export const COMMANDS: CommandSpec[] = [
     method: "get_rent_estimate",
     summary: "Returns the estimated monthly rent for an address, with comparable rentals nearby.",
     credits: 3,
-    route: "GET /v1/zillow/rent-estimate",
+    route: "GET /v2/zillow/rent-estimate",
     hasBody: false,
     params: [
       { name: "street", flag: "street", in: "query", kind: "string", list: false, required: true, positional: true, description: "Street address, without the unit." },
@@ -380,7 +380,7 @@ export const COMMANDS: CommandSpec[] = [
     method: "get_rental_market",
     summary: "Returns rent trends for a city, ZIP code or state.",
     credits: 3,
-    route: "GET /v1/zillow/markets/rentals",
+    route: "GET /v2/zillow/markets/rentals",
     hasBody: false,
     params: [
       { name: "location", flag: "location", in: "query", kind: "string", list: false, required: true, positional: true, description: "A city with its state (`Austin, TX`), a ZIP code (`78745`) or a state code (`TX`). Zillow has no rental market for counties or boroughs." },
@@ -393,7 +393,7 @@ export const COMMANDS: CommandSpec[] = [
     method: "search_agents",
     summary: "Searches real estate agents by place, name, or both. Returns 15 agents per page, up to 25 pages.",
     credits: 2,
-    route: "GET /v1/zillow/agents",
+    route: "GET /v2/zillow/agents",
     hasBody: false,
     pagination: { flag: "cursor", nextPath: "pagination.next_cursor" },
     params: [
@@ -414,14 +414,14 @@ export const COMMANDS: CommandSpec[] = [
     method: "search_homes",
     summary: "Searches homes for sale, for rent or recently sold in a US or Canadian place; Canadian prices are in CAD.",
     credits: 3,
-    route: "GET /v1/zillow/search",
+    route: "GET /v2/zillow/search",
     hasBody: false,
     pagination: { flag: "cursor", nextPath: "pagination.next_cursor" },
     params: [
       { name: "cursor", flag: "cursor", in: "query", kind: "string", list: false, required: false, positional: false, default: "\"\"", description: "`pagination.next_cursor` from the previous page; empty for the first page." },
       { name: "location", flag: "location", in: "query", kind: "string", list: false, required: false, positional: false, description: "Place to search as typed into Zillow (`Austin, TX`), or send `region_id` with `region_type`." },
-      { name: "region_id", flag: "region-id", in: "query", kind: "integer", list: false, required: false, positional: false, description: "Zillow region id, the `metaData.regionId` of a `/v1/zillow/locations` region suggestion. Send with `region_type`, instead of `location`, to search exactly that region." },
-      { name: "region_type", flag: "region-type", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["state", "county", "city", "zipcode", "neighborhood", "borough"], description: "The region suggestion's `metaData.regionType`; required with `region_id`." },
+      { name: "region_id", flag: "region-id", in: "query", kind: "integer", list: false, required: false, positional: false, description: "Zillow region id, the `region_id` of a `/v2/zillow/locations` region suggestion. Send with `region_type`, instead of `location`, to search exactly that region." },
+      { name: "region_type", flag: "region-type", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["state", "county", "city", "zipcode", "neighborhood", "borough"], description: "The region suggestion's `region_type`; required with `region_id`." },
       { name: "status", flag: "status", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["for_sale", "for_rent", "sold"], default: "for_sale", description: "`for_sale`, `for_rent`, or `sold` (Zillow's recently sold homes)." },
       { name: "sort", flag: "sort", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["relevance", "newest", "price_low", "price_high", "beds", "baths", "sqft", "lot_size"], default: "relevance", description: "Order of results. `relevance` is Zillow's default; on `sold` it already lists the newest sales first, like `newest`. `beds`, `baths`, `sqft` and `lot_size` sort from largest; with `for_rent`, the price sorts order by monthly rent." },
       { name: "min_price", flag: "min-price", in: "query", kind: "integer", list: false, required: false, positional: false, description: "Lowest price in USD; monthly rent with `status=for_rent`." },
@@ -472,7 +472,7 @@ export const COMMANDS: CommandSpec[] = [
     method: "search_homes_by_bounds",
     summary: "Searches homes inside a map box, with every `/search` filter.",
     credits: 3,
-    route: "GET /v1/zillow/search/bounds",
+    route: "GET /v2/zillow/search/bounds",
     hasBody: false,
     pagination: { flag: "cursor", nextPath: "pagination.next_cursor" },
     params: [
@@ -531,7 +531,7 @@ export const COMMANDS: CommandSpec[] = [
     method: "search_homes_by_mls",
     summary: "Finds homes by MLS number anywhere in the US. The match is a keyword search for the number: results carry no MLS number to check, so a number that appears in another listing's text can return that listing too.",
     credits: 3,
-    route: "GET /v1/zillow/search/by-mls",
+    route: "GET /v2/zillow/search/by-mls",
     hasBody: false,
     pagination: { flag: "cursor", nextPath: "pagination.next_cursor" },
     params: [
@@ -546,7 +546,7 @@ export const COMMANDS: CommandSpec[] = [
     method: "search_homes_by_polygon",
     summary: "Searches homes inside a polygon you draw, with every `/search` filter.",
     credits: 3,
-    route: "GET /v1/zillow/search/polygon",
+    route: "GET /v2/zillow/search/polygon",
     hasBody: false,
     pagination: { flag: "cursor", nextPath: "pagination.next_cursor" },
     params: [
@@ -602,7 +602,7 @@ export const COMMANDS: CommandSpec[] = [
     method: "search_homes_by_prompt",
     summary: "Searches homes from a plain-language prompt.",
     credits: 3,
-    route: "GET /v1/zillow/search/by-prompt",
+    route: "GET /v2/zillow/search/by-prompt",
     hasBody: false,
     pagination: { flag: "cursor", nextPath: "pagination.next_cursor" },
     params: [
@@ -617,7 +617,7 @@ export const COMMANDS: CommandSpec[] = [
     method: "search_homes_by_radius",
     summary: "Searches homes within a radius of a point, with each home's distance. Each page is a page of the circle's bounding box with the homes outside the circle removed, so a page can hold fewer homes than `per_page`, or none, while `next_cursor` is set; the totals count the box.",
     credits: 3,
-    route: "GET /v1/zillow/search/radius",
+    route: "GET /v2/zillow/search/radius",
     hasBody: false,
     pagination: { flag: "cursor", nextPath: "pagination.next_cursor" },
     params: [
@@ -675,7 +675,7 @@ export const COMMANDS: CommandSpec[] = [
     method: "search_homes_by_url",
     summary: "Runs a search page URL and returns one page of its homes.",
     credits: 3,
-    route: "GET /v1/zillow/search/by-url",
+    route: "GET /v2/zillow/search/by-url",
     hasBody: false,
     pagination: { flag: "cursor", nextPath: "pagination.next_cursor" },
     params: [
@@ -686,15 +686,15 @@ export const COMMANDS: CommandSpec[] = [
   {
     name: "search-homes-in-bulk",
     method: "search_homes_in_bulk",
-    summary: "Returns up to about 500 homes of a place or map box as map pins. Charged on the homes returned: 2 credits up to 128 homes, 3 up to 256, 4 up to 384 and 5 up to 512.",
+    summary: "Returns up to about 500 homes of a place or map box as map pins.",
     credits: 1,
     perResults: 128,
-    route: "GET /v1/zillow/search/bulk",
+    route: "GET /v2/zillow/search/bulk",
     hasBody: false,
     params: [
       { name: "location", flag: "location", in: "query", kind: "string", list: false, required: false, positional: false, description: "Place to search as typed into Zillow (`Austin, TX`), or send `region_id` with `region_type`." },
-      { name: "region_id", flag: "region-id", in: "query", kind: "integer", list: false, required: false, positional: false, description: "Zillow region id, the `metaData.regionId` of a `/v1/zillow/locations` region suggestion. Send with `region_type`, instead of `location`, to search exactly that region." },
-      { name: "region_type", flag: "region-type", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["state", "county", "city", "zipcode", "neighborhood", "borough"], description: "The region suggestion's `metaData.regionType`; required with `region_id`." },
+      { name: "region_id", flag: "region-id", in: "query", kind: "integer", list: false, required: false, positional: false, description: "Zillow region id, the `region_id` of a `/v2/zillow/locations` region suggestion. Send with `region_type`, instead of `location`, to search exactly that region." },
+      { name: "region_type", flag: "region-type", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["state", "county", "city", "zipcode", "neighborhood", "borough"], description: "The region suggestion's `region_type`; required with `region_id`." },
       { name: "north", flag: "north", in: "query", kind: "number", list: false, required: false, positional: false, description: "Northern edge latitude." },
       { name: "south", flag: "south", in: "query", kind: "number", list: false, required: false, positional: false, description: "Southern edge latitude." },
       { name: "east", flag: "east", in: "query", kind: "number", list: false, required: false, positional: false, description: "Eastern edge longitude." },
@@ -750,7 +750,7 @@ export const COMMANDS: CommandSpec[] = [
     method: "search_lenders",
     summary: "Searches mortgage lenders by place. Returns 20 lenders per page.",
     credits: 3,
-    route: "GET /v1/zillow/lenders",
+    route: "GET /v2/zillow/lenders",
     hasBody: false,
     pagination: { flag: "cursor", nextPath: "pagination.next_cursor" },
     params: [
@@ -766,7 +766,7 @@ export const COMMANDS: CommandSpec[] = [
     method: "search_locations",
     summary: "Suggests US and Canadian places and addresses for a partial address or place.",
     credits: 1,
-    route: "GET /v1/zillow/locations",
+    route: "GET /v2/zillow/locations",
     hasBody: false,
     params: [
       { name: "query", flag: "query", in: "query", kind: "string", list: false, required: true, positional: true, description: "Text to complete: part of an address, a city, ZIP code or neighborhood." },

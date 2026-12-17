@@ -137,7 +137,7 @@ const RUNNERS: Record<string, Command['run']> = {
   "property-history": (client, { params }) =>
     client.zillow.getPropertyHistory({
       zpid: params.zpid as number,
-      metric: params.metric as zillow.ZillowHistoryMetric | undefined,
+      metric: params.metric as zillow.ZillowPropertyHistoryMetric | undefined,
       period: params.period as zillow.ZillowHistoryPeriod | undefined,
     }),
   "property-payment": (client, { params }) =>
