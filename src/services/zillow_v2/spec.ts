@@ -419,8 +419,8 @@ export const COMMANDS: CommandSpec[] = [
     pagination: { flag: "cursor", nextPath: "pagination.next_cursor" },
     params: [
       { name: "cursor", flag: "cursor", in: "query", kind: "string", list: false, required: false, positional: false, default: "\"\"", description: "`pagination.next_cursor` from the previous page; empty for the first page." },
-      { name: "location", flag: "location", in: "query", kind: "string", list: false, required: false, positional: false, description: "Place to search as typed into Zillow (`Austin, TX`), or send `region_id` with `region_type`." },
-      { name: "region_id", flag: "region-id", in: "query", kind: "integer", list: false, required: false, positional: false, description: "Zillow region id, the `region_id` of a `/v2/zillow/locations` region suggestion. Send with `region_type`, instead of `location`, to search exactly that region." },
+      { name: "location", flag: "location", in: "query", kind: "string", list: false, required: false, positional: false, description: "Place as typed into Zillow, such as `94110`. One of `location` or `region_id` is required." },
+      { name: "region_id", flag: "region-id", in: "query", kind: "integer", list: false, required: false, positional: false, description: "`region_id` from `/v2/zillow/locations`; send with `region_type`, not `location`." },
       { name: "region_type", flag: "region-type", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["state", "county", "city", "zipcode", "neighborhood", "borough"], description: "The region suggestion's `region_type`; required with `region_id`." },
       { name: "status", flag: "status", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["for_sale", "for_rent", "sold"], default: "for_sale", description: "`for_sale`, `for_rent`, or `sold` (Zillow's recently sold homes)." },
       { name: "sort", flag: "sort", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["relevance", "newest", "price_low", "price_high", "beds", "baths", "sqft", "lot_size"], default: "relevance", description: "Order of results. `relevance` is Zillow's default; on `sold` it already lists the newest sales first, like `newest`. `beds`, `baths`, `sqft` and `lot_size` sort from largest; with `for_rent`, the price sorts order by monthly rent." },
@@ -615,7 +615,7 @@ export const COMMANDS: CommandSpec[] = [
   {
     name: "search-homes-by-radius",
     method: "search_homes_by_radius",
-    summary: "Searches homes within a radius of a point, with each home's distance. Each page is a page of the circle's bounding box with the homes outside the circle removed, so a page can hold fewer homes than `per_page`, or none, while `next_cursor` is set; the totals count the box.",
+    summary: "Searches homes within a radius of a point, with each home's distance. Pages walk the circle's bounding box minus homes outside the circle, so a page can hold fewer homes than `per_page`, or none, while `next_cursor` is set.",
     credits: 3,
     route: "GET /v2/zillow/search/radius",
     hasBody: false,
@@ -688,11 +688,10 @@ export const COMMANDS: CommandSpec[] = [
     method: "search_homes_in_bulk",
     summary: "Returns up to about 500 homes of a place or map box as map pins.",
     credits: 1,
-    perResults: 128,
     route: "GET /v2/zillow/search/bulk",
     hasBody: false,
     params: [
-      { name: "location", flag: "location", in: "query", kind: "string", list: false, required: false, positional: false, description: "Place to search as typed into Zillow (`Austin, TX`), or send `region_id` with `region_type`." },
+      { name: "location", flag: "location", in: "query", kind: "string", list: false, required: false, positional: false, description: "Place as typed into Zillow, such as `94110`. One of `location` or `region_id` is required." },
       { name: "region_id", flag: "region-id", in: "query", kind: "integer", list: false, required: false, positional: false, description: "Zillow region id, the `region_id` of a `/v2/zillow/locations` region suggestion. Send with `region_type`, instead of `location`, to search exactly that region." },
       { name: "region_type", flag: "region-type", in: "query", kind: "string", list: false, required: false, positional: false, choices: ["state", "county", "city", "zipcode", "neighborhood", "borough"], description: "The region suggestion's `region_type`; required with `region_id`." },
       { name: "north", flag: "north", in: "query", kind: "number", list: false, required: false, positional: false, description: "Northern edge latitude." },
